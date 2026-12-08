@@ -26,7 +26,7 @@ assert.equal(second.smiles,"S");
 assert.equal(second.context,"MW-002");
 assert.equal(second.returnUrl,"https://ekerzendorfer.github.io/MOLEKUELWERKSTATT/?case=MW-002#aufgabe",
   "MW-002 should return to its own guided case rather than MW-001");
-for (const id of ["MW-009","MW-015","MW-024"]) {
+for (const id of ["MW-009","MW-015","MW-024","MW-012","MW-014","MW-013","MW-027"]) {
   const mol = id === "MW-009" ? "CCC=O" : id === "MW-015" ? "O=C=O" : "C1CCCCC1";
   const link = handoff.makeLink(base,{smiles:mol,name:"Probe",context:id});
   const parsed = handoff.readLink(link);

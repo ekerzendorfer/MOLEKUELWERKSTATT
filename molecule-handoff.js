@@ -1,5 +1,5 @@
-/* MOLEKÜL-WERKSTATT ↔ MOLLAB PRO: small URL handoff contract v0.4.0
-   Transport: ?smiles=<url-encoded>&name=<url-encoded>&source=molekuelwerkstatt&context=MW-001|MW-002|MW-009|MW-015|MW-024|frei
+/* MOLEKÜL-WERKSTATT ↔ MOLLAB PRO: small URL handoff contract v0.5.0
+   Transport: ?smiles=<url-encoded>&name=<url-encoded>&source=molekuelwerkstatt&context=MW-001|MW-002|MW-009|MW-015|MW-024|MW-012|MW-014|MW-013|MW-027|frei
    Only the SMILES/label/context cross apps; private learning notes stay in browser-local storage.
    A return address is NEVER read from the query string. */
 (function (root) {
@@ -21,7 +21,7 @@
     return label.slice(0,100) || "Molekül";
   }
   function safeContext(value) {
-    return ["MW-001","MW-002","MW-009","MW-015","MW-024"].includes(value) ? value : "frei";
+    return ["MW-001","MW-002","MW-009","MW-015","MW-024","MW-012","MW-014","MW-013","MW-027"].includes(value) ? value : "frei";
   }
   function makeLink(base, details) {
     const u = new URL(base || TARGET);

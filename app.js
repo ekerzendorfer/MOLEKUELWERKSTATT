@@ -1,11 +1,12 @@
-/* MOLEKÜL-WERKSTATT V0.4 – 3 research templates, 5 active paths, independent notes */
+/* MOLEKÜL-WERKSTATT V0.4 – 3 research templates, 9 active paths, independent notes */
 (function () {
   "use strict";
   // Keep original storage key: MW-001 flat fields and MW-002 data must survive the update.
   var STORE_KEY="molekuelwerkstatt:v0.1";
-  var PATH_IDS=["MW-001","MW-002","MW-009","MW-015","MW-024"];
+  var PATH_IDS=["MW-001","MW-002","MW-009","MW-015","MW-024","MW-012","MW-014","MW-013","MW-027"];
   var VARIANT_ID="MW-015";
-  var VARIANT_NAMES=["Kohlenstoffdioxid","Wasser","Ammoniak","Methan"];
+  var VARIANT_DEFAULTS={"MW-015":["Kohlenstoffdioxid","Wasser","Ammoniak","Methan"],"MW-027":["Ibuprofen","Acetazolamid","Aspirin","Atorvastatin"]};
+  function isVariant(id){return Object.prototype.hasOwnProperty.call(VARIANT_DEFAULTS,id);}
   var STEPS=["Vermuten","Untersuchen","Deuten","Sichern"];
   var VIEWS=["start","aufgabe","frei"];
   var NOTE_FIELDS=["hypothesis","observation","interpretation","conclusion"];
@@ -48,15 +49,17 @@
     result.selectedExample=Math.trunc(result.selectedExample);
     var older=saved.cases&&typeof saved.cases==="object"?saved.cases:{};
     result.cases={};
-    ["MW-002","MW-009","MW-024"].forEach(function(id){
+    PATH_IDS.filter(function(id){return id!=="MW-001"&&!isVariant(id);}).forEach(function(id){
       result.cases[id]=cleanCase(older[id]);
     });
-    var old15=older[VARIANT_ID]&&typeof older[VARIANT_ID]==="object"?older[VARIANT_ID]:{};
-    var selected=typeof old15.selectedMolecule==="string"?old15.selectedMolecule:VARIANT_NAMES[0];
-    result.cases[VARIANT_ID]={selectedMolecule:selected,variants:{}};
-    var savedNames=Object.keys(old15.variants||{}).filter(function(name){return name!=="__proto__"&&name!=="constructor"&&name!=="prototype";});
-    Array.from(new Set(VARIANT_NAMES.concat(savedNames))).forEach(function(name){
-      result.cases[VARIANT_ID].variants[name]=cleanCase(old15.variants&&old15.variants[name]);
+    Object.keys(VARIANT_DEFAULTS).forEach(function(id){
+      var old=older[id]&&typeof older[id]==="object"?older[id]:{};
+      var names=VARIANT_DEFAULTS[id],selected=typeof old.selectedMolecule==="string"?old.selectedMolecule:names[0];
+      result.cases[id]={selectedMolecule:selected,variants:{}};
+      var savedNames=Object.keys(old.variants||{}).filter(function(name){return name!=="__proto__"&&name!=="constructor"&&name!=="prototype";});
+      Array.from(new Set(names.concat(savedNames))).forEach(function(name){
+        result.cases[id].variants[name]=cleanCase(old.variants&&old.variants[name]);
+      });
     });
     return result;
   }
@@ -74,8 +77,9 @@
   function selectedMolecule(){
     var p=currentPath();
     if(!p)return null;
-    var name=state.cases[VARIANT_ID].selectedMolecule;
-    return p.template==="B"?p.molecules.find(function(m){return m.name===name;})||p.molecules[0]:p.molecules[0];
+    if(p.template!=="B")return p.molecules[0];
+    var name=state.cases[p.id].selectedMolecule;
+    return p.molecules.find(function(m){return m.name===name;})||p.molecules[0];
   }
   function observationTasks(p){
     var chosen=selectedMolecule();
@@ -86,15 +90,15 @@
   }
   function activeNotes(){
     if(state.caseId==="MW-001")return state; // historical MW-001 flat fields
-    if(state.caseId===VARIANT_ID){
-      var b=state.cases[VARIANT_ID];
+    if(isVariant(state.caseId)){
+      var b=state.cases[state.caseId];
       return b.variants[b.selectedMolecule];
     }
     return state.cases[state.caseId];
   }
   function hasProgress(id){
-    var cases=id===VARIANT_ID?
-      Object.values(state.cases[VARIANT_ID].variants):
+    var cases=isVariant(id)?
+      Object.values(state.cases[id].variants):
       [id==="MW-001"?state:state.cases[id]];
     return cases.some(function(c){
       return c.done||c.step>0||NOTE_FIELDS.some(function(k){return !!c[k].trim();})||
@@ -117,13 +121,13 @@
     if(!data)return;
     var more=elem("case-choices");
     more.innerHTML=data.learning_paths.filter(function(p){return p.id!=="MW-001";}).map(function(p){
-      var description=p.id==="MW-015"?"Vier Moleküle zur Wahl – ein Beispiel genügt.":
+      var description=p.homeDescription||(p.id==="MW-015"?"Vier Moleküle zur Wahl – ein Beispiel genügt.":
         p.id==="MW-024"?"Vier Ringformen in drei kurzen Beobachtungsaufgaben.":
         p.id==="MW-009"?"Aldehyd und Keton bei gleicher Summenformel.":
-        "Wasserstoffbrücken und zwischenmolekulare Kräfte.";
+        "Wasserstoffbrücken und zwischenmolekulare Kräfte.");
       var kind=p.template==="A"?"Vergleichen":p.template==="B"?"Entdecken":"Konformere";
       return '<article class="case-choice-card"><span class="case-kicker">'+escapeHtml(p.id)+
-        ' · '+kind+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+description+
+        ' · '+kind+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(description)+
         '</p><button type="button" class="btn btn-secondary" data-action="select-case" data-case="'+
         escapeHtml(p.id)+'">'+(hasProgress(p.id)?"Weiterarbeiten →":"Forschungsweg starten →")+
         '</button></article>';
@@ -132,10 +136,10 @@
   function renderCaseHeader(){
     var p=currentPath();if(!p)return;
     elem("case-eyebrow").textContent="Geführter Lernweg · "+p.id+
-      " · "+(p.template==="A"?"Vergleichen":p.template==="B"?"Molekülgeometrie":"Konformere");
+      " · "+(p.template==="A"?"Vergleichen":p.template==="B"?(p.id==="MW-015"?"Molekülgeometrie":"Einzelmolekül"):"Konformere");
     var chosen=selectedMolecule();
     elem("case-title").textContent=p.variantTitles&&chosen&&p.variantTitles[chosen.name]?
-      "Molekülform und Dipole: "+p.variantTitles[chosen.name]:p.title;
+      (p.variantTitlePrefix||"Molekülform und Dipole: ")+p.variantTitles[chosen.name]:p.title;
     elem("case-intro").textContent=p.intro||p.question;
     elem("case-side-heading").textContent=p.template==="B"?
       "Wähle ein Molekül – optional weitere ansehen":"Die untersuchten Moleküle";
@@ -181,7 +185,7 @@
   function selectMolecule(name){
     var p=currentPath();
     if(!p||p.template!=="B"||!p.molecules.some(function(m){return m.name===name;}))return;
-    var variants=state.cases[VARIANT_ID];
+    var variants=state.cases[p.id];
     if(variants.selectedMolecule===name)return;
     variants.selectedMolecule=name;
     if(!variants.variants[name])variants.variants[name]=cleanCase(null);
@@ -196,18 +200,32 @@
     var text=count+" von 4 Notizfeldern bearbeitet";
     if(n.investigated)text+=" · Untersuchung selbst bestätigt";
     if(n.done)text+=" · abgeschlossen";
-    if(state.caseId===VARIANT_ID)text+=" · "+state.cases[VARIANT_ID].selectedMolecule;
+    if(isVariant(state.caseId))text+=" · "+state.cases[state.caseId].selectedMolecule;
     elem("case-status").textContent=text+".";
   }
   function variantSelector(p){
     if(p.template!=="B")return "";
-    var name=state.cases[VARIANT_ID].selectedMolecule;
+    var name=state.cases[p.id].selectedMolecule;
     return '<div class="variant-selector"><label for="variant-select">Welches Molekül möchtest du untersuchen?</label>'+
       '<select id="variant-select">'+p.molecules.map(function(m){
         return '<option value="'+escapeHtml(m.name)+'"'+(m.name===name?' selected':'')+'>'+
           escapeHtml(m.name)+'</option>';
       }).join("")+'</select>'+
       '<p>Ein Beispiel genügt. Bearbeite möglichst alle vier Schritte vor dem Wechsel. Beim Wechsel beginnt Schritt 1; deine bisherigen Notizen bleiben erhalten.</p></div>';
+  }
+  function referencePanelHtml(panel){
+    return '<details class="deep-link-panel"><summary><strong>'+escapeHtml(panel.title)+'</strong></summary>'+
+      '<p>'+escapeHtml(panel.intro)+'</p><dl>'+panel.rows.map(function(r){
+        return '<dt><strong>'+escapeHtml(r[0])+'</strong></dt><dd>'+escapeHtml(r[1])+'</dd>';
+      }).join("")+'</dl><p>Quellen: '+(panel.sources||[]).filter(function(src){return /^https:\/\//.test(src.url);}).map(function(src){
+        return '<a href="'+escapeHtml(src.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(src.label)+'</a>';
+      }).join(" · ")+'</p></details>';
+  }
+  function extensionPanelHtml(ext){
+    if(!ext)return "";
+    var allowed=["https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5e","https://ekerzendorfer.github.io/PROTEINLABOR/"];
+    return '<div class="deep-link-panel"><strong>'+escapeHtml(ext.title)+'</strong><p>'+escapeHtml(ext.description)+'</p>'+
+      (allowed.includes(ext.url)?'<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(ext.url)+'">'+escapeHtml(ext.label)+'</a>':'')+'</div>';
   }
   function renderStep(){
     var p=currentPath(),n=activeNotes();if(!p)return;
@@ -236,8 +254,8 @@
         return '<li>'+(colon>=0?'<strong>'+escapeHtml(line.slice(0,colon+1))+'</strong> '+
           escapeHtml(line.slice(colon+1).trim()):escapeHtml(line))+'</li>';
       }).join("");
-      var heading=p.template==="A"?"Vergleiche die beiden Moleküle":
-        p.template==="B"?"Untersuche "+name:"Untersuche die räumliche Ringstruktur";
+      var heading=p.investigationHeading||(p.template==="A"?"Vergleiche die beiden Moleküle":
+        p.template==="B"?"Untersuche "+name:"Untersuche die räumliche Ringstruktur");
       html+='<p class="eyebrow dark">Schritt 2 · digital untersuchen</p><h4>'+escapeHtml(heading)+'</h4>'+
         '<p>'+escapeHtml(p.investigationIntro)+'</p>'+
         '<div class="callout"><strong>Im DIDACTIC-Notebook:</strong><ol class="notebook-steps">'+
@@ -251,6 +269,7 @@
           '<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+
           escapeHtml((p.optionalDeepUrl&&/^https:\/\//.test(p.optionalDeepUrl))?p.optionalDeepUrl:toolUrl(p.optionalDeepTool))+'">Optional: MOL_LAB in Colab öffnen ↗</a></div>';
       }
+      if(p.referencePanel)html+=referencePanelHtml(p.referencePanel);
       html+='<label class="check-row"><input type="checkbox" id="investigated"'+(n.investigated?' checked':'')+
         '>Ich habe die Untersuchung im externen Werkzeug selbst durchgeführt.</label>'+
         '<p class="field-label">'+escapeHtml(p.observationPrompt||"Was hast du beobachtet?")+'</p>';
@@ -308,6 +327,7 @@
         '<button type="button" class="btn btn-secondary" data-action="copy-report">Protokoll kopieren</button>'+
         '<button type="button" class="btn btn-outline" data-action="download-report">Als .md speichern</button></div>'+
         '<pre class="report" id="report-preview">'+escapeHtml(buildReport())+'</pre></div>';
+      if(p.variantExtensions&&p.variantExtensions[name])html+=extensionPanelHtml(p.variantExtensions[name]);
     }
     if(p.caution){
       html+='<div class="callout warm"><strong>Grenze des Modells</strong><p>'+escapeHtml(p.caution)+'</p></div>';
@@ -390,12 +410,12 @@
   }
   function resetCurrentCase(){
     var id=state.caseId,chosen=selectedMolecule();
-    var label=id===VARIANT_ID?id+" · "+chosen.name:id;
+    var label=isVariant(id)?id+" · "+chosen.name:id;
     if(!window.confirm("Nur den Arbeitsstand von "+label+" auf diesem Gerät zurücksetzen?"))return;
     if(id==="MW-001"){
       Object.keys(emptyCase).forEach(function(key){state[key]=emptyCase[key];});
-    }else if(id===VARIANT_ID){
-      state.cases[VARIANT_ID].variants[chosen.name]=cleanCase(null);
+    }else if(isVariant(id)){
+      state.cases[id].variants[chosen.name]=cleanCase(null);
     }else{
       state.cases[id]=cleanCase(null);
     }
@@ -480,17 +500,18 @@
     fetch("./data/tools.json").then(function(r){if(!r.ok)throw Error("Werkzeugliste nicht geladen");return r.json();})
   ]).then(function(result){
     data=result[0];toolData=result[1];
-    if(!Array.isArray(data.learning_paths)||data.learning_paths.length!==5 ||
+    if(!Array.isArray(data.learning_paths)||data.learning_paths.length!==PATH_IDS.length ||
       !PATH_IDS.every(function(id){return data.learning_paths.some(function(p){
         return p.id===id&&p.molecules.length>=1&&p.notebookSteps.length>=4&&p.explanation.length>=2&&
           ["A","B","C"].includes(p.template);
       });}))throw Error("Lernwege unvollständig");
-    var variantPath=data.learning_paths.find(function(p){return p.id===VARIANT_ID;});
-    var variantState=state.cases[VARIANT_ID];
-    variantPath.molecules.forEach(function(m){
-      if(!Object.prototype.hasOwnProperty.call(variantState.variants,m.name))variantState.variants[m.name]=cleanCase(null);
+    Object.keys(VARIANT_DEFAULTS).forEach(function(id){
+      var variantPath=data.learning_paths.find(function(p){return p.id===id;}),variantState=state.cases[id];
+      variantPath.molecules.forEach(function(m){
+        if(!Object.prototype.hasOwnProperty.call(variantState.variants,m.name))variantState.variants[m.name]=cleanCase(null);
+      });
+      if(!variantPath.molecules.some(function(m){return m.name===variantState.selectedMolecule;}))variantState.selectedMolecule=variantPath.defaultMolecule||variantPath.molecules[0].name;
     });
-    if(!variantPath.molecules.some(function(m){return m.name===variantState.selectedMolecule;}))variantState.selectedMolecule=variantPath.defaultMolecule||variantPath.molecules[0].name;
     var selected=data.free_examples[state.selectedExample];
     if(state.selectedExample>=0&&(!selected||selected.smiles!==state.freeSmiles))state.selectedExample=-1;
     handleLocation();persist();

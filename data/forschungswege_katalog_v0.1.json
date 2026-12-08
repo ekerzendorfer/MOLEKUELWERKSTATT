@@ -505,7 +505,7 @@
     {
       "id": "MW-012",
       "template": "A",
-      "status": "planned",
+      "status": "live",
       "topic": "Isomerie",
       "title": "D-Alanin und L-Alanin: Spiegelbilder",
       "question": "Weshalb sind spiegelbildliche Strukturen nicht immer biologisch austauschbar?",
@@ -544,12 +544,13 @@
         "MOL_LAB"
       ],
       "needsEditorialReview": true,
-      "requiresConformerEngine": false
+      "requiresConformerEngine": false,
+      "activeFocus": "D-/L-Alanin, Chiralität und Modellgrenzen"
     },
     {
       "id": "MW-013",
       "template": "A",
-      "status": "planned",
+      "status": "live",
       "topic": "Isomerie",
       "title": "Glucose und Fructose – offene Ketten",
       "question": "Wie unterscheiden sich Aldose und Ketose bei gleicher Summenformel?",
@@ -588,12 +589,13 @@
         "MOL_LAB"
       ],
       "needsEditorialReview": true,
-      "requiresConformerEngine": false
+      "requiresConformerEngine": false,
+      "activeFocus": "D-Glucose Ring–Ketten-Gleichgewicht / Anomerie; alter Paarvergleich optional"
     },
     {
       "id": "MW-014",
       "template": "A",
-      "status": "planned",
+      "status": "live",
       "topic": "Isomerie",
       "title": "Maleinsäure und Fumarsäure: cis/trans",
       "question": "Warum verändert die räumliche Anordnung bei C=C die Stoffeigenschaften?",
@@ -632,7 +634,8 @@
         "MOL_LAB"
       ],
       "needsEditorialReview": true,
-      "requiresConformerEngine": false
+      "requiresConformerEngine": false,
+      "activeFocus": "E/Z und ICSC-Löslichkeitsvergleich"
     },
     {
       "id": "MW-015",
@@ -1169,7 +1172,7 @@
     {
       "id": "MW-027",
       "template": "B",
-      "status": "planned",
+      "status": "live",
       "topic": "Wirkstoffe und Biomoleküle",
       "title": "Wirkstoffstrukturen lesen: Was leisten funktionelle Gruppen?",
       "question": "Welche polaren und unpolaren Bereiche lassen sich in fünf Wirkstoffbeispielen erkennen?",
@@ -1235,7 +1238,8 @@
         "MOL_LAB"
       ],
       "needsEditorialReview": true,
-      "requiresConformerEngine": false
+      "requiresConformerEngine": false,
+      "activeFocus": "S-Ibuprofen, Acetazolamid, Aspirin und Atorvastatin; historischer Quellbestand Coffein/Paracetamol bleibt katalogisiert"
     },
     {
       "id": "MW-028",
@@ -1360,5 +1364,6 @@
       "needsEditorialReview": true,
       "requiresConformerEngine": false
     }
-  ]
+  ],
+  "editorialNote": "Historischer 61-Einträge-Snapshot bleibt als Quellmanifest erhalten. Aktive Schwerpunkte von MW-013/MW-027 wurden für Teil 3 aktualisiert; aktive stereochemisch definierte Glucoseformen und Atorvastatin aus DIDACTIC V0.9 sind zusätzlich dokumentiert. Ibuprofen-SMILES im aktiven Pfad entspricht V0.9.1 (S), historische Manifestreferenz bleibt R."
 }

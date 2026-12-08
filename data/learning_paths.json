@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.4.0",
-  "release": "Fünf Forschungswege: MW-001, MW-002, MW-009, MW-015, MW-024",
+  "schema_version": "0.5.0",
+  "release": "Neun Forschungswege – Entwicklungsfassung Teil 3",
   "learning_paths": [
     {
       "id": "MW-001",
@@ -417,6 +417,497 @@
       ],
       "advancedObservation": "Freiwillige Fachvertiefung: Ein Torsionswinkel beschreibt die relative Verdrehung über vier aufeinanderfolgende Atome. Welche vier Ring-C-Atome genau koplanar sind, lässt sich allein aus einem schräg betrachteten 3D-Modell nicht zuverlässig ablesen. Dafür wären Atomnummern und Mess-/Ebenenwerkzeuge nötig. DIDACTIC stellt diese derzeit nicht bereit. Solche Messungen gehören deshalb nicht zur Pflichtaufgabe.",
       "optionalDeepUrl": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/main/MOL_LAB_MW024.ipynb"
+    },
+    {
+      "template": "A",
+      "level": "Basis · SEK2",
+      "primaryTool": "MOL_LAB_DIDACTIC",
+      "targetModule": "Isomerie",
+      "targetAction": "Isomerenpaar auswählen",
+      "hideMoleculeKinds": true,
+      "requireOwnInterpretation": true,
+      "optionalTools": [
+        "MOLLAB_PRO"
+      ],
+      "observationPrompt": "Drei kurze Beobachtungen – ein bis zwei Sätze je Frage genügen.",
+      "observationPlaceholder": "Weitere Beobachtungen (freiwillig) …",
+      "interpretationPlaceholder": "Ich erkläre den Unterschied so: …",
+      "conclusionPlaceholder": "Meine Erkenntnis: …",
+      "id": "MW-012",
+      "title": "D-Alanin und L-Alanin: Spiegelbild oder dasselbe Molekül?",
+      "topic": "Stereochemie / Chiralität",
+      "homeDescription": "Spiegelbilder, Stereozentren und chirale Wechselwirkungen.",
+      "question": "Kann man D-Alanin und L-Alanin allein durch Drehen und Verschieben vollständig zur Deckung bringen?",
+      "intro": "Zwei Alanin-Strukturen haben dieselbe Summenformel und dieselbe Verknüpfung. Untersuche ihre räumliche Anordnung.",
+      "molecules": [
+        {
+          "name": "D-Alanin",
+          "smiles": "C[C@@H](N)C(=O)O",
+          "formula": "C₃H₇NO₂"
+        },
+        {
+          "name": "L-Alanin",
+          "smiles": "C[C@H](N)C(=O)O",
+          "formula": "C₃H₇NO₂"
+        }
+      ],
+      "targetExample": "D-Alanin",
+      "predictionHint": "Vergleiche Hände oder baue zwei Alanin-Modelle mit vier verschiedenen Gruppen am α-C. Versuche, alle vier Gruppen durch Drehen und Verschieben zur Deckung zu bringen, ohne Bindungen zu lösen. Formuliere deine Vermutung.",
+      "investigationIntro": "Nutze den vorhandenen Stereoisomerenvergleich in DIDACTIC V0.9. Das stereogene α-C wird in den 2D-Strukturen markiert. Untersuche beide drehbaren Modelle unabhängig und vergleiche die Modellwerte. Ein Molekülbaukasten ist besonders hilfreich.",
+      "notebookSteps": [
+        "Colab: Laufzeit → Alle ausführen.",
+        "Modul: Isomerie.",
+        "Isomerenpaar: D-Alanin ↔ L-Alanin auswählen (startet sofort).",
+        "Strukturkarten: 2D und 3D vergleichen; Elementoberfläche optional.",
+        "Vergleichstabelle: Summenformel, Molmasse, H-Brücken-Zahlen, logP und TPSA prüfen; die CIP-Konfiguration ist im Stereochemie-Hinweis genannt."
+      ],
+      "observationTasks": [
+        {
+          "title": "1 · Stereozentrum entdecken",
+          "question": "Welche vier verschiedenen Gruppen sind an das α-C gebunden? Was unterscheidet die Anordnung bei beiden Molekülen?",
+          "hint": "Nutze die markierte 2D-Struktur und drehe die Modelle.",
+          "placeholder": "Vier Gruppen: …; Unterschied: …"
+        },
+        {
+          "title": "2 · Deckungsgleichheit prüfen",
+          "question": "Kannst du die vier Gruppen allein durch räumliche Drehung zur Deckung bringen? Welche R/S-Bezeichnungen zeigt DIDACTIC?",
+          "hint": "Drehe die Modelle oder nutze zwei Molekülbaukasten-Modelle. Vergleiche die tetraedrische Anordnung, nicht nur die Bildschirmprojektion.",
+          "placeholder": "Ich beobachte …; D: …; L: …"
+        },
+        {
+          "title": "3 · Modellwerte vergleichen",
+          "question": "Welche berechneten Deskriptoren sind gleich? Warum reichen sie nicht aus, um die Wechselwirkung mit einem chiralen Enzym zu unterscheiden?",
+          "hint": "Vergleiche Molmasse, logP, TPSA und H-Brücken-Zahlen. Das Modell zeigt keine Enzymbindung.",
+          "placeholder": "Gleich: …; Grenze: …"
+        }
+      ],
+      "interpretationQuestion": "Warum sind D- und L-Alanin trotz gleicher Konstitution verschieden? Erkläre den Unterschied zwischen Konfiguration und bloßer Konformation.",
+      "explanation": [
+        "Das α-C ist an H, CH₃, Amino- und Carboxylgruppe gebunden. Vier verschiedene Substituenten ermöglichen nicht deckungsgleiche Spiegelbilder (Enantiomere). Durch Drehen und Verschieben lässt sich die Konfiguration nicht in die andere umwandeln.",
+        "D-Alanin ist (R), L-Alanin (S). D/L ist eine relative Konfigurationsangabe; R/S folgt den CIP-Regeln. D oder L legt nicht das Vorzeichen der optischen Drehung fest. Enantiomerenreine Stoffe drehen linear polarisiertes Licht unter identischen achiralen Messbedingungen um gleich große, entgegengesetzte Winkel.",
+        "Die neutralen RDKit-Modelle liefern bei beiden dieselbe Molmasse, H-Brücken-Zahlen, logP und TPSA. Solche achiralen Deskriptoren unterscheiden die Konfiguration nicht. In Wasser liegt Alanin pH-abhängig überwiegend als Zwitterion nahe neutralem pH vor; die gezeigte neutrale Struktur ist eine vereinfachte Darstellung.",
+        "In ribosomal synthetisierten Proteinen wird gewöhnlich L-Alanin eingebaut. D-Alanin ist aber nicht biologisch bedeutungslos: Es ist ein Baustein bakterieller Zellwand-Peptidoglycane. Chirale Enzyme können Enantiomere unterscheiden."
+      ],
+      "conclusionPrompt": "Formuliere, warum Konstitution, Konfiguration und Konformation getrennt werden müssen. Erkläre, weshalb ein achiraler Deskriptor keine biologische Selektivität vorhersagt.",
+      "caution": "DIDACTIC zeigt getrennt berechnete Einzelgeometrien und keine quantitativ optimierte Spiegelbild-Überlagerung. Ein Molekülbaukasten ergänzt die Betrachtung. Die Polarimetrie wird qualitativ erläutert, nicht simuliert.",
+      "sourceReferences": [
+        {
+          "repo": "MOL_LAB_DIDACTIC",
+          "module": "Isomerie",
+          "pair": "D-Alanin ↔ L-Alanin"
+        }
+      ],
+      "referencePanel": {
+        "title": "Biologischer und experimenteller Bezug",
+        "intro": "Enantiomere können durch Polarimetrie unterschieden werden. In einer chiralen Umgebung können ihre Wechselwirkungen verschieden sein.",
+        "rows": [
+          [
+            "Polarimetrie",
+            "Enantiomerenreine Proben: unter identischen achiralen Bedingungen gleich große, entgegengesetzte optische Drehung."
+          ],
+          [
+            "Biochemie",
+            "D-Alanin ist ein Baustein bakterieller Peptidoglycane. L-Alanin ist eine proteinogene Aminosäure."
+          ]
+        ],
+        "sources": [
+          {
+            "label": "Bacterial synthesis of D-amino acids (Review, 2014)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24752840/"
+          }
+        ]
+      }
+    },
+    {
+      "template": "A",
+      "level": "Basis · SEK2",
+      "primaryTool": "MOL_LAB_DIDACTIC",
+      "targetModule": "Isomerie",
+      "targetAction": "Isomerenpaar auswählen",
+      "hideMoleculeKinds": true,
+      "requireOwnInterpretation": true,
+      "optionalTools": [
+        "MOLLAB_PRO"
+      ],
+      "observationPrompt": "Drei kurze Beobachtungen – ein bis zwei Sätze je Frage genügen.",
+      "observationPlaceholder": "Weitere Beobachtungen (freiwillig) …",
+      "interpretationPlaceholder": "Ich erkläre den Unterschied so: …",
+      "conclusionPlaceholder": "Meine Erkenntnis: …",
+      "id": "MW-014",
+      "title": "Maleinsäure und Fumarsäure: Warum macht die Doppelbindung einen Unterschied?",
+      "topic": "Stereochemie / E/Z-Isomerie",
+      "homeDescription": "Räumliche Anordnung an C=C und experimentelle Wasserlöslichkeit.",
+      "question": "Warum können zwei Moleküle mit gleicher Verknüpfung und zwei Carboxylgruppen sehr unterschiedliche Wasserlöslichkeiten besitzen?",
+      "intro": "Vergleiche zwei Butendisäuren. Achte auf die räumliche Anordnung an der C=C-Doppelbindung und ihre Stoffdaten.",
+      "molecules": [
+        {
+          "name": "Maleinsäure",
+          "smiles": "O=C(O)/C=C\\C(=O)O",
+          "formula": "C₄H₄O₄"
+        },
+        {
+          "name": "Fumarsäure",
+          "smiles": "O=C(O)/C=C/C(=O)O",
+          "formula": "C₄H₄O₄"
+        }
+      ],
+      "targetExample": "Maleinsäure",
+      "predictionHint": "Skizziere beide Strukturformeln mit der C=C-Doppelbindung. Überlege, welche Anordnungen der Carboxylgruppen möglich sind und ob eine einfache Drehung um C=C die beiden Formen ineinander überführen kann. Vermute, ob ihre Wasserlöslichkeit gleich ist.",
+      "investigationIntro": "Vergleiche beide Modelle in DIDACTIC. Die Doppelbindung und ihre direkten Nachbaratome werden markiert. Lies anschließend die Stoffdaten und die ergänzenden, quellenbezogenen Löslichkeitswerte in der Werkstatt.",
+      "notebookSteps": [
+        "Colab: Laufzeit → Alle ausführen.",
+        "Modul: Isomerie.",
+        "Isomerenpaar: Maleinsäure ↔ Fumarsäure auswählen (startet sofort).",
+        "Strukturkarten: 2D und 3D vergleichen; Elementoberfläche optional.",
+        "Vergleichstabelle: Summenformel, Molmasse, logP, TPSA und qualitative Wasserlöslichkeit vergleichen. Der Stereochemie-Hinweis nennt E/Z."
+      ],
+      "observationTasks": [
+        {
+          "title": "1 · Konfiguration untersuchen",
+          "question": "Liegen die beiden Carboxylgruppen auf derselben oder auf gegenüberliegenden Seiten der Doppelbindung? Welche E/Z-Bezeichnung gehört jeweils dazu?",
+          "hint": "Betrachte die markierte Doppelbindung in 2D und 3D.",
+          "placeholder": "Maleinsäure …; Fumarsäure …"
+        },
+        {
+          "title": "2 · Stoffdaten auswerten",
+          "question": "Wie unterscheiden sich die Wasserlöslichkeiten bei 25 °C? Berechne näherungsweise das Verhältnis der beiden ICSC-Referenzwerte.",
+          "hint": "Nutze die Datentabelle unterhalb der Notebook-Anleitung. Vergleiche nicht Werte unterschiedlicher Temperatur.",
+          "placeholder": "Löslichkeiten: …; Verhältnis: …"
+        },
+        {
+          "title": "3 · Modellgrenzen erkennen",
+          "question": "Welche RDKit-Deskriptoren sind trotz unterschiedlicher Löslichkeit gleich? Welche weiteren Faktoren spielen beim Lösen eines kristallinen Stoffes eine Rolle?",
+          "hint": "Denke an Hydratation, Kristallgitter und Säure-Base-Gleichgewicht; eine einzelne 3D-Struktur zeigt kein Kristallgitter.",
+          "placeholder": "Gleiche Werte: …; weitere Faktoren: …"
+        }
+      ],
+      "interpretationQuestion": "Weshalb sind Maleinsäure und Fumarsäure keine Konformere? Erkläre, warum dieselben einfachen Moleküldeskriptoren keine identische Löslichkeit garantieren.",
+      "explanation": [
+        "Maleinsäure ist (Z) (hier cis), Fumarsäure ist (E) (hier trans). Die beiden Moleküle sind geometrische Stereoisomere (Diastereomere); sie besitzen dieselbe Bindungsverknüpfung, unterscheiden sich aber in der Konfiguration an C=C.",
+        "Eine freie Drehung um die C=C-Doppelbindung ist nicht möglich, ohne die π-Bindung zu verändern. Die beiden Strukturen sind daher keine bloßen Drehstellungen um eine Einfachbindung. E/Z ergibt sich allgemein aus den CIP-Prioritäten; hier entspricht Z der cis-Anordnung.",
+        "Die ICSC nennt bei 25 °C 78 g/100 mL für Maleinsäure und 0,63 g/100 mL für Fumarsäure: rund das 124-Fache. Andere Quellen geben teilweise andere Werte an; hier stammen beide Angaben aus derselben Kartenreihe und derselben Temperatur. Das ist experimentell berichtete Stoffdaten-Evidenz, nicht das Ergebnis einer RDKit-Berechnung.",
+        "Die Wasserlöslichkeit hängt von der freien Energie des Lösens ab: Wechselwirkungen im Kristall, Hydratation und Ionisierung wirken zusammen. Die unterschiedliche Geometrie beeinflusst diese Faktoren. Eine einfache Aussage wie „cis ist immer besser löslich“ oder eine quantitative Erklärung aus nur einem Molekülmodell wäre unzulässig."
+      ],
+      "conclusionPrompt": "Begründe, wie sich die Konfiguration bei unveränderter Konstitution auf Stoffeigenschaften auswirken kann. Gib einen experimentellen Befund und eine Grenze des Modells an.",
+      "caution": "Maleinsäure reizt unter anderem die Augen und Haut; Fumarsäure reizt die Augen. Die digitale Datenaufgabe erfordert keinen Realversuch. Keine Schmelzpunkt- oder Löslichkeitsprognose aus einem isolierten Molekül.",
+      "sourceReferences": [
+        {
+          "repo": "MOL_LAB_DIDACTIC",
+          "module": "Isomerie",
+          "pair": "Maleinsäure ↔ Fumarsäure"
+        }
+      ],
+      "referencePanel": {
+        "title": "Experimentelle Referenz · Wasserlöslichkeit bei 25 °C",
+        "intro": "Vergleichswerte aus den International Chemical Safety Cards (ILO/WHO); andere Literaturwerte können abweichen.",
+        "rows": [
+          [
+            "Maleinsäure",
+            "78 g/100 mL"
+          ],
+          [
+            "Fumarsäure",
+            "0,63 g/100 mL"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "ICSC 1186 · Maleinsäure",
+            "url": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1186"
+          },
+          {
+            "label": "ICSC 1173 · Fumarsäure",
+            "url": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1173&p_lang=en&p_version=2"
+          }
+        ]
+      }
+    },
+    {
+      "template": "A",
+      "level": "Basis · SEK2",
+      "primaryTool": "MOL_LAB_DIDACTIC",
+      "targetModule": "Isomerie",
+      "targetAction": "Glucose: Ring–Ketten-Gleichgewicht",
+      "hideMoleculeKinds": true,
+      "requireOwnInterpretation": true,
+      "optionalTools": [
+        "MOLLAB_PRO"
+      ],
+      "observationPrompt": "Drei kurze Beobachtungen – ein bis zwei Sätze je Frage genügen.",
+      "observationPlaceholder": "Weitere Beobachtungen (freiwillig) …",
+      "interpretationPlaceholder": "Ich erkläre den Unterschied so: …",
+      "conclusionPlaceholder": "Meine Erkenntnis: …",
+      "id": "MW-013",
+      "title": "Glucose: Vom offenen Molekül zum Ring und zur Mutarotation",
+      "topic": "Kohlenhydrate / Anomerie / Gleichgewicht",
+      "homeDescription": "Offene D-Glucose, α-/β-Anomere und optische Drehung.",
+      "question": "Warum ändert sich die optische Drehung einer frisch hergestellten Glucoselösung mit der Zeit?",
+      "intro": "Untersuche drei stereochemisch definierte Strukturformen von D-Glucose. Eine einzige Strukturformel reicht hier nicht aus.",
+      "molecules": [
+        {
+          "name": "Offenkettige D-Glucose",
+          "smiles": "OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)C=O",
+          "formula": "C₆H₁₂O₆"
+        },
+        {
+          "name": "α-D-Glucopyranose",
+          "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O)O)O)O)O",
+          "formula": "C₆H₁₂O₆"
+        },
+        {
+          "name": "β-D-Glucopyranose",
+          "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O)O)O)O)O",
+          "formula": "C₆H₁₂O₆"
+        }
+      ],
+      "targetExample": "Glucose: Ring–Ketten-Gleichgewicht",
+      "investigationHeading": "Vergleiche die drei Strukturformen",
+      "predictionHint": "Suche die Aldehydgruppe und die OH-Gruppen in der offenen D-Glucose. Vermute, welche OH-Gruppe mit dem Aldehyd-C einen Sechsring bilden könnte. Überlege, ob mehr als eine Ringform möglich ist.",
+      "investigationIntro": "Nutze den bereits vorhandenen Glucose-Spezialmodus im Isomerie-Modul. Dort sind die beteiligten Atome hervorgehoben. Die Strukturformen werden verglichen, nicht als zeitabhängige Reaktion simuliert.",
+      "notebookSteps": [
+        "Colab: Laufzeit → Alle ausführen.",
+        "Modul: Isomerie.",
+        "Spezialfall: Button „Glucose: Ring–Ketten-Gleichgewicht“ anklicken; kein Isomerenpaar auswählen.",
+        "Stufen 1–3: Offene Kette, Kette ↔ α, Kette ↔ β; markierte Atome verfolgen.",
+        "Stufe 4: α ↔ β vergleichen und bei Bedarf 3D-Modelle öffnen.",
+        "Optional: Der separate Isomerenvergleich Glucose offen ↔ Fructose offen dient nur dem Aldose/Ketose-Vergleich (dort ist die Stereochemie nicht vollständig spezifiziert)."
+      ],
+      "observationTasks": [
+        {
+          "title": "1 · Ringbildung untersuchen",
+          "question": "Welche Atome der offenen Kette werden zum anomeren Zentrum bzw. zum Ringsauerstoff? Was geschieht mit der C1=O-Gruppe?",
+          "hint": "Verfolge die markierten Atome in den Stufen 1–3.",
+          "placeholder": "C1 …; C5–O …; C1=O …"
+        },
+        {
+          "title": "2 · Anomere unterscheiden",
+          "question": "Worin unterscheiden sich α- und β-D-Glucopyranose? Vergleiche die Lage von C1–OH relativ zur CH₂OH-Gruppe.",
+          "hint": "Nutze Stufe 4 und die 2D-/3D-Modelle. Achte auf die relative Ringseite, nicht nur oben/unten am Bildschirm.",
+          "placeholder": "α …; β …"
+        },
+        {
+          "title": "3 · Experiment deuten",
+          "question": "Was geschieht mit der spezifischen optischen Drehung einer zunächst α- bzw. β-reichen Lösung? Warum erreichen beide denselben Endwert?",
+          "hint": "Nutze die Referenzwerte in der Werkstatt. Die Messdaten sind keine berechneten 3D-Eigenschaften.",
+          "placeholder": "Startwerte …; Endwert …; Vermutung …"
+        }
+      ],
+      "interpretationQuestion": "Erkläre die Entstehung der Anomere und ihre Umwandlung über die offene Kette. Was zeigt die beobachtete Mutarotation über das Gleichgewicht in Lösung?",
+      "explanation": [
+        "Bei der intramolekularen Halbacetalbildung reagiert C5–OH mit dem planaren Aldehyd-C1. Die neue C1–O5-Bindung schließt einen Ring mit fünf C-Atomen und einem O-Atom; aus dem Carbonyl-O wird die OH-Gruppe an C1. Es wird dabei kein Wassermolekül abgespalten.",
+        "Am anomeren C1 entsteht ein neues stereogenes Zentrum. Bei α-D-Glucopyranose liegt die anomere OH-Gruppe in der üblichen Haworth-Projektion auf der Gegenseite zur CH₂OH-Gruppe, bei β auf derselben Ringseite. α und β sind Anomere (Diastereomere), keine Konformere.",
+        "In Wasser können die Ringformen über die offene Kette ineinander übergehen. Die spezifische Drehung nähert sich von beiden Seiten demselben Gleichgewichtswert (Mutarotation). Die Lösung ist ein dynamisches Gemisch; die offene Form und andere Ringformen sind nur in kleinen Anteilen vorhanden.",
+        "Der Gleichgewichtswert von ca. +52,7° mL g⁻¹ dm⁻¹ ist ein Messwert, nicht aus den Modellbildern berechnet. Die 3D-Modelle sind ausgewählte Strukturformen; sie liefern weder Gleichgewichtsanteile noch Reaktionsgeschwindigkeiten. Die β-D-Glucopyranose wird im üblichen ⁴C₁-Sessel durch die äquatoriale Lage aller größeren Substituenten begünstigt."
+      ],
+      "conclusionPrompt": "Erkläre in zwei bis drei Sätzen Ringbildung, Anomerie und Mutarotation. Unterscheide die Strukturmodelle von der experimentellen Beobachtung.",
+      "caution": "Drei Strukturmodelle, kein vollständiges Modell aller Lösungsspezies. Keine Zeitkurve, Gleichgewichtskonstante oder mechanistische Simulation; die Referenzdaten dienen nur dem qualitativen Vergleich.",
+      "sourceReferences": [
+        {
+          "repo": "MOL_LAB_DIDACTIC",
+          "module": "Isomerie",
+          "special": "GLUCOSE_FORMS / Glucose: Ring–Ketten-Gleichgewicht",
+          "pubchem": [
+            107526,
+            79025,
+            64689
+          ]
+        }
+      ],
+      "referencePanel": {
+        "title": "Experimenteller Bezug · Mutarotation",
+        "intro": "Typische spezifische Drehungen in wässriger Lösung bei Raumtemperatur, Na-D-Linie; α und β als extrapolierte Anfangswerte reiner Anomere. Einheit ° mL g⁻¹ dm⁻¹. Kein selbst durchgeführter Versuch.",
+        "rows": [
+          [
+            "α-D-Glucose",
+            "ca. +112,2 → +52,7"
+          ],
+          [
+            "β-D-Glucose",
+            "ca. +18,7 → +52,7"
+          ],
+          [
+            "Gleichgewicht",
+            "ca. +52,7"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "NPTEL · Carbohydrates II, Mutarotation",
+            "url": "https://archive.nptel.ac.in/content/storage2/courses/104103071/module11/lec30/3.html"
+          },
+          {
+            "label": "RSC Advances (2023), spektroskopischer Gleichgewichtswert",
+            "url": "https://pubs.rsc.org/en/content/articlehtml/2023/ra/d3ra00101f"
+          }
+        ]
+      }
+    },
+    {
+      "template": "B",
+      "level": "SEK2 · Vertiefung",
+      "primaryTool": "MOL_LAB_DIDACTIC",
+      "targetModule": "Wirkstoffe und Biomoleküle",
+      "targetAction": "Molekül analysieren",
+      "hideMoleculeKinds": true,
+      "requireOwnInterpretation": true,
+      "optionalTools": [
+        "MOLLAB_PRO"
+      ],
+      "observationPrompt": "Drei kurze Beobachtungen – ein bis zwei Sätze je Frage genügen.",
+      "observationPlaceholder": "Weitere Beobachtungen (freiwillig) …",
+      "interpretationPlaceholder": "Ich erkläre den Unterschied so: …",
+      "conclusionPlaceholder": "Meine Erkenntnis: …",
+      "id": "MW-027",
+      "title": "Wirkstoffstrukturen lesen: Von der Molekülstruktur zur Bindungstasche",
+      "topic": "Wirkstoffe / funktionelle Gruppen / Modellkritik",
+      "homeDescription": "Ibuprofen, Acetazolamid, Aspirin und Atorvastatin – Brücke zu Protein- und Dockinglabor.",
+      "question": "Welche Strukturbereiche eines Wirkstoffs ermöglichen Wechselwirkungen mit seiner Umgebung – und was können wir daraus noch nicht vorhersagen?",
+      "intro": "Wähle einen Wirkstoff. Untersuche funktionelle Gruppen, räumliche Gestalt und mögliche Wechselwirkungen. Die Wirkung wird nicht aus der Struktur allein abgeleitet.",
+      "molecules": [
+        {
+          "name": "Ibuprofen",
+          "smiles": "CC(C)Cc1ccc(cc1)[C@H](C)C(=O)O",
+          "formula": "C₁₃H₁₈O₂"
+        },
+        {
+          "name": "Acetazolamid",
+          "smiles": "CC(=O)Nc1nnc(s1)S(N)(=O)=O",
+          "formula": "C₄H₆N₄O₃S₂"
+        },
+        {
+          "name": "Aspirin",
+          "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "formula": "C₉H₈O₄"
+        },
+        {
+          "name": "Atorvastatin",
+          "smiles": "CC(C)C1=C(C(=C(N1CC[C@H](C[C@H](CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4",
+          "formula": "C₃₃H₃₅FN₂O₅"
+        }
+      ],
+      "defaultMolecule": "Ibuprofen",
+      "notebookUrl": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB_DIDACTIC/blob/v0.9.1-wirkstoffbruecke/MOL_LAB_DIDACTIC_v0_4_2.ipynb",
+      "variantTitlePrefix": "Wirkstoffstrukturen: ",
+      "variantTitles": {
+        "Ibuprofen": "Welche Gruppen prägen Ibuprofen?",
+        "Acetazolamid": "Welche Gruppen prägen Acetazolamid?",
+        "Aspirin": "Welche Gruppen prägen Acetylsalicylsäure?",
+        "Atorvastatin": "Wie komplex ist Atorvastatin?"
+      },
+      "variantQuestions": {
+        "Ibuprofen": "Welche Teile von S-Ibuprofen könnten mit polaren oder unpolaren Bereichen einer Proteinumgebung wechselwirken?",
+        "Acetazolamid": "Welche Strukturgruppen könnten für polare Wechselwirkungen in einer Bindungstasche wichtig sein?",
+        "Aspirin": "Welche funktionellen Gruppen prägen Acetylsalicylsäure, und was verrät das über mögliche Wechselwirkungen?",
+        "Atorvastatin": "Wie beeinflussen funktionelle Gruppen, starre und flexible Bereiche sowie Stereozentren die Vielfalt möglicher Strukturen?"
+      },
+      "predictionHint": "Betrachte die Strukturformel in MOLLAB PRO oder skizziere sie. Markiere gedanklich mögliche polare und unpolare Bereiche. Vermute, welche Gruppen mit Wasser oder Proteinen wechselwirken könnten. Formuliere eine Hypothese, keine medizinische Wirkungsprognose.",
+      "investigationIntro": "Verwende DIDACTIC V0.9.1 (Entwicklungsfassung mit geprüftem S-Ibuprofen). Markiere nacheinander die funktionellen Gruppen in der 2D-Struktur, drehe das 3D-Modell und lies die Modellwerte. Ein Beispiel genügt.",
+      "notebookSteps": [
+        "Colab: Laufzeit → Alle ausführen.",
+        "Modul: Wirkstoffe und Biomoleküle.",
+        "Beispiel: {name} (eigene SMILES aus).",
+        "Aktion: Molekül analysieren.",
+        "2D-Struktur – Gruppen markieren: Dropdown nutzen; 3D-Modell drehen und starre bzw. flexible Bereiche untersuchen.",
+        "Eigenschaften: H-Brücken-Donoren, -Akzeptoren, logP (Modellwert), TPSA und rotierbare Bindungen lesen. Keine Bindungsaffinität berechnen."
+      ],
+      "observationTasks": [
+        {
+          "title": "1 · Funktionelle Gruppen markieren",
+          "question": "Welche funktionellen Gruppen findest du?",
+          "hint": "Nutze das Dropdown „Gruppe“ in DIDACTIC und die hervorgehobene 2D-Struktur.",
+          "placeholder": "Ich finde …"
+        },
+        {
+          "title": "2 · Wechselwirkungspotenzial untersuchen",
+          "question": "Welche Bereiche sind eher polar oder unpolar, und welche Gruppen können ionisieren?",
+          "hint": "Vergleiche H-Brücken-Zahlen, logP und TPSA als Modellwerte. Ionisierung hängt vom Milieu ab.",
+          "placeholder": "Polar …; unpolar …; Ionisierung …"
+        },
+        {
+          "title": "3 · Räumliche Gestalt und Grenzen",
+          "question": "Welche Strukturmerkmale sind starr oder beweglich? Was fehlt, um eine Bindung im Protein zu beurteilen?",
+          "hint": "Drehe das 3D-Modell. Unterscheide ausgewählte Geometrie und mögliche Konformationen. Keine Bindungstasche im Einzelmolekülmodell.",
+          "placeholder": "Struktur …; noch nötig …"
+        }
+      ],
+      "variantObservationQuestions": {
+        "Ibuprofen": [
+          "Welche Carboxylgruppe, welchen aromatischen Ring und welche Alkylbereiche erkennst du?",
+          "Welche Bereiche sind eher polar/unpolar? Was ändert sich beim Übergang von der Carbonsäure zum Carboxylat?",
+          "Wo ist das stereogene C? Welche Konfiguration zeigt DIDACTIC? Was fehlt für eine Aussage zur COX-Bindung?"
+        ],
+        "Acetazolamid": [
+          "Wo sind Sulfonamid, Amid und heteroaromatisches Ringsystem?",
+          "Welche Bereiche können polare Kontakte eingehen? Was sagen H-Brücken-Zahlen über mögliche, aber nicht tatsächliche Kontakte?",
+          "Welche Strukturteile sind relativ starr? Warum kann die Wechselwirkung mit Zink nicht aus dem freien Molekül allein bestimmt werden?"
+        ],
+        "Aspirin": [
+          "Wo liegen Ester- und Carboxylgruppe sowie aromatischer Ring?",
+          "Welche Gruppe kann deprotonieren? Welche Bereiche besitzen H-Brücken-Potenzial?",
+          "Warum ist ein 3D-Modell des freien Moleküls noch keine Erklärung für seine Wirkung auf COX?"
+        ],
+        "Atorvastatin": [
+          "Markiere Carboxylgruppe, Alkoholgruppen, Amid, aromatische Ringe und Aryl-F-Bindung. Wie viele OH-Gruppen gehören zu Alkoholgruppen?",
+          "Welche Bereiche sind eher polar/unpolar? Welche Rolle spielen Ionisierung und H-Brücken-Möglichkeiten?",
+          "Wo sind die zwei Stereozentren? Wie viele rotierbare Bindungen nennt DIDACTIC, und warum ist eine einzige 3D-Geometrie nicht eindeutig?"
+        ]
+      },
+      "interpretationQuestion": "Wie helfen funktionelle Gruppen und räumliche Anordnung, mögliche Wechselwirkungen zu begründen? Welche zusätzliche Evidenz braucht man für tatsächliche Proteinbindung oder Wirkung?",
+      "explanation": [
+        "Funktionelle Gruppen und einfache Deskriptoren beschreiben mögliche Wechselwirkungen und strukturelle Eigenschaften. H-Brücken-Donoren/-Akzeptoren sind regelbasierte Zählwerte; logP und TPSA sind Modellwerte, keine gemessenen pH-abhängigen Löslichkeiten oder Bindungsaffinitäten.",
+        "Protonierungszustand, Stereochemie, Konformation und Umgebung sind entscheidend. Ein Kraftfeldmodell des isolierten Moleküls ist weder eine experimentelle Bindungspose noch eine KI-Docking-Vorhersage.",
+        "Die tatsächliche Bindung erfordert die Struktur und chemische Umgebung des Proteins. KI-Modelle können Komplexstrukturen vorschlagen, die an experimentellen Referenzen geprüft werden müssen. Wirkung, Dosis und klinischer Nutzen folgen daraus nicht automatisch."
+      ],
+      "variantExplanations": {
+        "Ibuprofen": "Das kuratierte Beispiel zeigt (S)-Ibuprofen als neutrale Carbonsäure. Die Carboxylgruppe kann deprotonieren; im wässrigen Milieu nahe physiologischem pH überwiegt üblicherweise Carboxylat. Der Kohlenwasserstoffbereich ist lipophil. COX-LAB untersucht S-Ibuprofen; die neutrale freie Geometrie darf nicht mit der gebundenen Pose gleichgesetzt werden.",
+        "Acetazolamid": "Sulfonamid, Amid und heteroaromatischer Ring liefern unterschiedliche Wechselwirkungspotenziale. Bei Carboanhydrase II koordiniert das deprotonierte Sulfonamid-N an Zn²⁺; dieser Befund muss anhand der Proteinstruktur und chemischer Evidenz geprüft werden, nicht anhand der neutralen 2D-Formel allein.",
+        "Aspirin": "Acetylsalicylsäure besitzt Carboxyl- und Estergruppe. Der Ester ermöglicht die Acetylübertragung auf COX, doch die tatsächliche Reaktion ist keine aus RDKit berechnete Vorhersage. COX-LAB zeigt Ibuprofen, nicht Aspirin; die beiden Hemmungsmechanismen sind verschieden.",
+        "Atorvastatin": "Die freie Säure besitzt (3R,5R), zwei alkoholische OH-Gruppen, Carboxyl- und Amidgruppe sowie aromatische Ringe. DIDACTIC nennt 41 Schweratome und 12 RDKit-rotierbare Bindungen. Die Flexibilität und mögliche Ionisierung machen eine einzige isolierte Geometrie unzureichend; ein späterer Forschungsweg kann die HMG-CoA-Reduktase untersuchen."
+      },
+      "variantExtensions": {
+        "Ibuprofen": {
+          "title": "Weiterforschen · COX-LAB",
+          "description": "Untersuche dort S-Ibuprofen in der experimentellen COX-Bindungstasche und vergleiche die KI-Vorhersagen von Boltz-2 und AlphaFold 3. Die Struktur des freien Wirkstoffs ist nur der Ausgangspunkt.",
+          "label": "COX-LAB öffnen ↗",
+          "url": "https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5e"
+        },
+        "Acetazolamid": {
+          "title": "Weiterforschen · PROTEINLABOR",
+          "description": "Wähle Struktur & Funktion und den CA2-Lernweg. Vergleiche Acetazolamid in der Bindungstasche, die Zink-Koordination und die Umgebung des Wirkstoffs. Dieses Labor ist ein Baustein der GEN-PROTEIN-WERKSTATT.",
+          "label": "PROTEINLABOR öffnen ↗",
+          "url": "https://ekerzendorfer.github.io/PROTEINLABOR/"
+        },
+        "Aspirin": {
+          "title": "Weiterdenken · COX-Hemmung",
+          "description": "Vergleiche die Strukturelemente gedanklich mit Ibuprofen. Das COX-LAB behandelt S-Ibuprofen; es simuliert keine Acetylübertragung durch Aspirin."
+        },
+        "Atorvastatin": {
+          "title": "Ausblick · HMG-CoA-Reduktase",
+          "description": "Vorbereitung eines späteren Docking-Forschungswegs. Noch kein verknüpftes Atorvastatin-Docking-Labor und keine Bindungsprognose."
+        }
+      },
+      "conclusionPrompt": "Fasse zusammen, welche Strukturmerkmale für mögliche Wechselwirkungen wichtig sind und was für Aussagen über tatsächliche Proteinbindung zusätzlich untersucht werden muss.",
+      "caution": "Unterrichtsmodelle, keine medizinische Beratung. Neutrale freie Moleküle, nicht zwangsläufig die vorherrschende Protonierungs- oder Arzneistoffform. Keine Dosierungs-, Wirkungs- oder Affinitätsvorhersage.",
+      "sourceReferences": [
+        {
+          "repo": "MOL_LAB_DIDACTIC",
+          "module": "Wirkstoffe und Biomoleküle",
+          "molecules": [
+            "Ibuprofen",
+            "Acetazolamid",
+            "Aspirin",
+            "Atorvastatin"
+          ]
+        },
+        {
+          "repo": "COX_LAB",
+          "pdb": "4PH9"
+        },
+        {
+          "repo": "PROTEINLABOR",
+          "pdb": "3HS4"
+        }
+      ]
     }
   ],
   "free_examples": [

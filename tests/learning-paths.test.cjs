@@ -7,8 +7,8 @@ const base=path.join(__dirname,"..");
 const source=JSON.parse(fs.readFileSync(path.join(base,"data/learning_paths.json"),"utf8"));
 const lessons=source.learning_paths;
 const ids=lessons.map(x=>x.id);
-assert.deepEqual(ids,["MW-001","MW-002","MW-009","MW-015","MW-024"]);
-assert.deepEqual(lessons.map(x=>x.template),["A","A","A","B","C"]);
+assert.deepEqual(ids,["MW-001","MW-002","MW-009","MW-015","MW-024","MW-012","MW-014","MW-013","MW-027"]);
+assert.deepEqual(lessons.map(x=>x.template),["A","A","A","B","C","A","A","A","B"]);
 for(const lesson of lessons){
  assert(lesson.question && lesson.molecules.length>=1,lesson.id+" source incomplete");
  assert(lesson.notebookSteps.length>=4,lesson.id+" instructions missing");
@@ -275,12 +275,68 @@ async function test(){
  assert.equal(app.current().cases["MW-002"].hypothesis,"Gespeicherte MW002-Hypothese");
  assert.equal(app.current().hypothesis,"Meine alte MW-001 Vermutung");
 
+
+ // New pair/multi-form paths: genuine independent notes, three observations and gated explanation.
+ for(const id of ["MW-012","MW-014","MW-013"]){
+   const lesson=lessons.find(x=>x.id===id);
+   app.click("select-case",id);assert.equal(app.win.location.search,"?case="+id);
+   assert(app.dom["case-molecules"].innerHTML.includes(lesson.molecules[0].name));
+   assert(app.dom["case-handoff-0"].href.includes("context="+id));
+   assert(!app.dom["case-molecules"].innerHTML.includes("Alkohol ·"));
+   app.input("hypothesis","Vermutung "+id);app.click("next-step");
+   assert(app.dom["step-body"].innerHTML.includes(lesson.referencePanel.title));
+   assert.equal(lesson.observationTasks.length,3);
+   for(let i=0;i<3;i++)app.miniObservation(i,id+" Beobachtung "+i);
+   app.click("next-step");app.click("reveal-answer");
+   assert.equal(app.current().cases[id].explanation,false);
+   app.input("interpretation","   ");app.click("reveal-answer");
+   assert.equal(app.current().cases[id].explanation,false);
+   app.input("interpretation","Eigene Deutung "+id);
+   app.click("reveal-answer");assert.equal(app.current().cases[id].explanation,true);
+   app.click("next-step");app.input("conclusion","Fazit "+id);
+   assert(app.dom["report-preview"].textContent.includes(id+" Beobachtung 2"));
+ }
+ // MW-027 is a second independent B-template. It must not use the MW-015 state.
+ app.click("select-case","MW-027");
+ assert(app.dom["case-title"].textContent.includes("Ibuprofen"));
+ assert(app.dom["case-handoff-0"].href.includes("context=MW-027"));
+ app.input("hypothesis","Ibuprofen-Hypothese");app.click("next-step");
+ assert(app.dom["step-body"].innerHTML.includes("v0.9.1-wirkstoffbruecke"));
+ app.miniObservation(0,"Carboxylgruppe");app.miniObservation(1,"polare Bereiche");app.miniObservation(2,"S");
+ app.click("next-step");app.click("reveal-answer");
+ assert.equal(app.current().cases["MW-027"].variants.Ibuprofen.explanation,false);
+ app.input("interpretation","Wechselwirkungen");app.click("reveal-answer");app.click("next-step");
+ assert(app.dom["step-body"].innerHTML.includes("https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5e"));
+ app.input("conclusion","COX muss untersucht werden");
+ assert(app.dom["report-preview"].textContent.includes("Carboxylgruppe"));
+ app.change("variant-select","Acetazolamid");assert.equal(app.dom["step-fraction"].textContent,"Schritt 1 von 4");
+ assert(!app.dom["step-body"].innerHTML.includes("Ibuprofen-Hypothese"));
+ app.input("hypothesis","AZM eigene Notiz");
+ app.click("next-step");app.click("next-step");app.input("interpretation","Sulfonamid");app.click("reveal-answer");app.click("next-step");
+ assert(app.dom["step-body"].innerHTML.includes("https://ekerzendorfer.github.io/PROTEINLABOR/"));
+ app.change("variant-select","Atorvastatin");app.click("next-step");
+ assert(app.dom["step-body"].innerHTML.includes("Wie viele rotierbare Bindungen"));
+ app.click("next-step");app.input("interpretation","flexibel");app.click("reveal-answer");app.click("next-step");
+ assert(app.dom["step-body"].innerHTML.includes("Noch kein verknüpftes Atorvastatin-Docking-Labor"));
+ app.change("variant-select","Aspirin");app.input("hypothesis","ASA Notiz");
+ app.change("variant-select","Ibuprofen");
+ assert.equal(app.current().cases["MW-027"].variants.Ibuprofen.hypothesis,"Ibuprofen-Hypothese");
+ assert.equal(app.current().cases["MW-015"].variants.Wasser.hypothesis,"Wasser ist gewinkelt");
+ assert.equal(app.current().cases["MW-012"].hypothesis,"Vermutung MW-012");
+ const drugReload=simulate(app.current(),"https://ekerzendorfer.github.io/MOLEKUELWERKSTATT/?case=MW-027#aufgabe");
+ await new Promise(resolve=>setImmediate(resolve));
+ assert(drugReload.dom["step-body"].innerHTML.includes("Ibuprofen-Hypothese"));
+ drugReload.change("variant-select","Acetazolamid");drugReload.click("reset-case");
+ assert.equal(drugReload.current().cases["MW-027"].variants.Acetazolamid.hypothesis,"");
+ assert.equal(drugReload.current().cases["MW-027"].variants.Ibuprofen.hypothesis,"Ibuprofen-Hypothese");
+ assert.equal(drugReload.current().cases["MW-015"].variants.Wasser.hypothesis,"Wasser ist gewinkelt");
+
  // Deep link to each new path must reopen exactly that task after browser refresh.
- for(const id of ["MW-009","MW-015","MW-024"]){
+ for(const id of ["MW-009","MW-015","MW-024","MW-012","MW-014","MW-013","MW-027"]){
   const copy=simulate(app.current(),"https://ekerzendorfer.github.io/MOLEKUELWERKSTATT/?case="+id+"#aufgabe");
   await new Promise(resolve=>setImmediate(resolve));
   assert(copy.dom["case-eyebrow"].textContent.includes(id),"deep link failed for "+id);
  }
- console.log("5 paths, A/B/C templates, independent B-variants, previous state migration, hidden explanations, reset and deep links: OK");
+ console.log("9 paths, A/B/C templates, independent B-variants, previous state migration, hidden explanations, reset and deep links: OK");
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});

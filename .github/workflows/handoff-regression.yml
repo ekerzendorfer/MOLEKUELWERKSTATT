@@ -2,7 +2,7 @@ name: Molekuel-Werkstatt handoff regression
 
 on:
   push:
-    branches: [main, v0.4-three-pilot-paths, mw024-cyclohexan-v08, mw015-dipol-labor, mw009-carbonyl-vergleich]
+    branches: [main, v0.4-three-pilot-paths, mw024-cyclohexan-v08, mw015-dipol-labor, mw009-carbonyl-vergleich, v0.5-artikel-lernwege]
   workflow_dispatch:
 
 permissions:
