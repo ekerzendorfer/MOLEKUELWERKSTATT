@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.5.0",
-  "release": "V0.5 – neun Forschungswege",
+  "schema_version": "0.5.1",
+  "release": "V0.5.1 – neun Forschungswege und freiwillige Rechenvertiefungen (Prüffassung)",
   "learning_paths": [
     {
       "id": "MW-001",
@@ -194,7 +194,20 @@
           "placeholder": "Ich erwarte …; weil …"
         }
       ],
-      "caution": "Die digitalen Strukturmodelle simulieren keine chemische Reaktion. Propanal und Aceton sind leicht entzündlich; ein eventueller Realversuch gehört ausschließlich in einen entsprechend ausgestatteten, beaufsichtigten Chemieunterricht nach Gefährdungsbeurteilung. Die digitale Aufgabe benötigt keinen Realversuch."
+      "caution": "Die digitalen Strukturmodelle simulieren keine chemische Reaktion. Propanal und Aceton sind leicht entzündlich; ein eventueller Realversuch gehört ausschließlich in einen entsprechend ausgestatteten, beaufsichtigten Chemieunterricht nach Gefährdungsbeurteilung. Die digitale Aufgabe benötigt keinen Realversuch.",
+      "scientificExtension": {
+        "title": "Carbonylgeometrie messen · Propanal und Aceton",
+        "intro": "Vergleiche die Geometrie am Carbonyl-C mit dem Rechenlabor. Beide Modelle besitzen ein elektrophiles Carbonyl-C, aber unterschiedliche Reaktivität.",
+        "steps": [
+          "Öffne das voreingestellte Propanal-Notebook und starte die Formularzelle. Erzeuge 3D und optimiere mit MMFF/UFF.",
+          "Im Geometrie-Messlabor: C=O-Abstand und die drei Bindungswinkel am Carbonyl-C messen. Beim Propanal H anzeigen; das mittlere Atom ist immer das Carbonyl-C.",
+          "Im Beispiel-Dropdown Aceton wählen, erneut Laden & 2D → 3D → Optimieren; dieselben Messgrößen bestimmen.",
+          "Vergleiche die Werte und die Summe der drei Winkel. Warum erklärt eine ähnliche lokale Geometrie nicht die unterschiedliche Oxidierbarkeit?"
+        ],
+        "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/v0.2.1-werkstatt-vertiefung/MOL_LAB_MW009.ipynb",
+        "label": "Propanal / Aceton im Rechenlabor",
+        "limit": "Berechnete Geometrien und Kraftfelder, keine Reaktionssimulation und kein Nachweis der experimentellen Bindungslänge."
+      }
     },
     {
       "id": "MW-015",
@@ -337,7 +350,24 @@
           ]
         }
       ],
-      "defaultSet": "basis"
+      "defaultSet": "basis",
+      "scientificExtension": {
+        "title": "Wasser · Modellgeometrie gegen Experiment prüfen",
+        "intro": "Ein zusätzliches Wasser-Beispiel unabhängig vom aktuell ausgewählten Basismolekül. Prüfe, wie gut klassische und semiempirische Methoden eine experimentelle Gasphasen-Geometrie wiedergeben.",
+        "steps": [
+          "Notebook öffnen, Wasser ist voreingestellt. Formularzelle starten, 3D erzeugen und mit MMFF/UFF optimieren. Im Log die verwendete Methode ablesen.",
+          "Im Geometrie-Messlabor beide O–H-Abstände (Å) und H–O–H (°) messen und notieren.",
+          "Optional: Advanced xTB (GFN2) Optimierung ausführen und erneut dieselben Größen messen. Nur bei erfolgreicher Optimierung vergleichen.",
+          "Mit der NIST-Gleichgewichtsgeometrie vergleichen: O–H ≈ 0,958 Å, H–O–H ≈ 104,478°. Welche Abweichungen findest du?"
+        ],
+        "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/v0.2.1-werkstatt-vertiefung/MOL_LAB_MW015.ipynb",
+        "label": "Wasser im Rechenlabor",
+        "limit": "GFN2-xTB ist eine semiempirische quantenchemische Methode, keine KI. Der Schweratom-RMSD ist bei nur einem Schweratom nicht sinnvoll. Die Aufgabe erfordert keinen xTB-Lauf; bei Installationsfehler genügt MMFF/UFF. Kein Dipolmoment aus dem Geometrievergleich ableiten.",
+        "source": {
+          "label": "NIST CCCBDB · H₂O, Hoy/Bunker 1979",
+          "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185"
+        }
+      }
     },
     {
       "id": "MW-024",
@@ -906,7 +936,25 @@
           "repo": "PROTEINLABOR",
           "pdb": "3HS4"
         }
-      ]
+      ],
+      "scientificExtension": {
+        "title": "S-Ibuprofen · freie Konformationen und Bindungspose",
+        "onlyMolecule": "Ibuprofen",
+        "intro": "Das einzelne freie Wirkstoffmodell aus DIDACTIC ist nicht eindeutig. Untersuche die Vielfalt der Konformationen derselben S-Konfiguration, bevor du die gebundene Struktur im COX-LAB ansiehst.",
+        "steps": [
+          "Notebook öffnen, neutrale freie S-Ibuprofen-Säure ist voreingestellt. Formularzelle starten; Laden & 2D.",
+          "Konformersuche: 120 Starts, 15 kcal/mol Energiefenster, energieaufsteigende Auswahl. Berechnen und Zahl gefundener unterschiedlicher Minima sowie relative Energien notieren.",
+          "Zwei verschiedene Treffer wählen (falls vorhanden), nebeneinander oder im Overlay ansehen. Optional einen geeigneten Torsionswinkel der Seitenkette in Konformer A und B messen.",
+          "Im COX-LAB die gebundene experimentelle Struktur untersuchen. Beschreibe, warum die freie energiearme Geometrie nicht zwangsläufig die Bindungspose ist."
+        ],
+        "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/v0.2.1-werkstatt-vertiefung/MOL_LAB_MW027.ipynb",
+        "label": "S-Ibuprofen im Rechenlabor",
+        "limit": "Lokale Minima einer Stichprobe, keine Gleichgewichtspopulationen oder Bindungsaffinitäten. Protonierung und Umgebung können sich ändern; kein direkter quantitativer Posevergleich. Atorvastatin überschreitet die aktuelle Konformersuchgrenze.",
+        "source": {
+          "label": "COX-LAB · experimentelle Referenz und KI-Vergleich",
+          "url": "https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5e"
+        }
+      }
     }
   ],
   "free_examples": [

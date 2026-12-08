@@ -125,3 +125,7 @@ Alle zehn Prüfpunkte der Autorenabnahme für MW-012, MW-014, MW-013 und MW-027 
 ## V0.5 – Veröffentlichung auf main (08.12.2026)
 
 Autorenfreigabe erteilt, alle neun Lernwege veröffentlicht. DIDACTIC V0.9.1 (967d5f573eb4653fab113bd5fac2573537fe7fb2) und MOLLAB PRO Handoff (c8d09a3ed95e531cb2ad2d4ed042eb9ae2add0ef) zuerst auf main übernommen. MW-027 nutzt wieder den stabilen DIDACTIC-Link. Öffentliche Pages-Quelle und Ende-zu-Ende-Rücklinks noch separat prüfen. APP-HUB bleibt bis zur Konzeptentscheidung unverändert.
+
+## V0.5.1 – Einzelwerkzeuge und freiwillige Rechenvertiefungen (Prüffassung)
+
+Drei direkte Werkzeugkarten oberhalb der weiteren Forschungswege. Neun Kernwege unverändert; freiwillige einklappbare Vertiefungen in Schritt 2 bei MW-009, MW-015 und MW-027 (nur Ibuprofen). MW-024 unverändert. Ergebnisse in der bestehenden Zusatznotiz, keine Pflichtaufgabe. Testlinks laden die MOL_LAB-Prüffassung; vor Freigabe auf main umstellen. MOL_LAB_TASKS bleibt als eigenständiges Archiv bestehen, kein direkter Zugang in der Werkstatt.

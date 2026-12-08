@@ -117,6 +117,10 @@ async function test(){
  assert.equal(app.current().hypothesis,"Meine alte MW-001 Vermutung");
  assert.equal(app.current().cases["MW-002"].hypothesis,"Gespeicherte MW002-Hypothese");
  app.view("start");
+ assert(app.dom["direct-tools"].innerHTML.includes("MOLLAB PRO – 2D/3D-Studio"));
+ assert(app.dom["direct-tools"].innerHTML.includes("MOL_LAB DIDACTIC – Lernlabor"));
+ assert(app.dom["direct-tools"].innerHTML.includes("MOL_LAB – Rechenlabor"));
+ assert(!app.dom["direct-tools"].innerHTML.includes("MOL_LAB_TASKS"));
  assert(app.dom["case-choices"].innerHTML.includes("MW-024"),"all new paths should be visible");
  app.view("aufgabe");
  app.click("select-case","MW-002");
@@ -144,6 +148,8 @@ async function test(){
  assert(app.dom["step-body"].innerHTML.includes("Propanal ↔ Aceton"));
  assert(app.dom["step-body"].innerHTML.includes("Propanal"));
  assert(lessons[2].observationTasks.length===3);
+ assert(app.dom["step-body"].innerHTML.includes("MOL_LAB_MW009.ipynb"));
+ assert(app.dom["step-body"].innerHTML.includes("Freiwillige wissenschaftliche Vertiefung"));
  app.input("observation","Alte Freitextnotiz");
  app.miniObservation(0,"Carbonyl-C mit H bzw. zwei C-Resten");
  app.miniObservation(1,"49 und 56 Grad");
@@ -192,6 +198,8 @@ async function test(){
  assert(app.dom["step-body"].innerHTML.includes("Beispiel:</strong> Wasser"));
  assert(app.dom["step-body"].innerHTML.includes("MOL_LAB_DIDACTIC/blob/main/MOL_LAB_DIDACTIC_v0_4_2.ipynb"));
  assert(app.dom["step-body"].innerHTML.includes("Bindungsdipole untersuchen"));
+ assert(app.dom["step-body"].innerHTML.includes("MOL_LAB_MW015.ipynb"));
+ assert(app.dom["step-body"].innerHTML.includes("104,478°"));
  assert(app.dom["step-body"].innerHTML.includes("experimentellen Bezug freiwillig aufklappen"));
  assert(app.dom["step-body"].innerHTML.includes("Heben sich die beiden Vektoren vollständig auf?"));
  app.miniObservation(0,"gewinkelt");app.miniObservation(1,"zum O");app.miniObservation(2,"Resultierende");
@@ -302,6 +310,7 @@ async function test(){
  assert(app.dom["case-handoff-0"].href.includes("context=MW-027"));
  app.input("hypothesis","Ibuprofen-Hypothese");app.click("next-step");
  assert(app.dom["step-body"].innerHTML.includes("MOL_LAB_DIDACTIC/blob/main/MOL_LAB_DIDACTIC_v0_4_2.ipynb"));
+ assert(app.dom["step-body"].innerHTML.includes("MOL_LAB_MW027.ipynb"));
  app.miniObservation(0,"Carboxylgruppe");app.miniObservation(1,"polare Bereiche");app.miniObservation(2,"S");
  app.click("next-step");app.click("reveal-answer");
  assert.equal(app.current().cases["MW-027"].variants.Ibuprofen.explanation,false);
@@ -316,6 +325,7 @@ async function test(){
  assert(app.dom["step-body"].innerHTML.includes("https://ekerzendorfer.github.io/PROTEINLABOR/"));
  app.change("variant-select","Atorvastatin");app.click("next-step");
  assert(app.dom["step-body"].innerHTML.includes("Wie viele rotierbare Bindungen"));
+ assert(!app.dom["step-body"].innerHTML.includes("MOL_LAB_MW027.ipynb"));
  app.click("next-step");app.input("interpretation","flexibel");app.click("reveal-answer");app.click("next-step");
  assert(app.dom["step-body"].innerHTML.includes("Noch kein verknüpftes Atorvastatin-Docking-Labor"));
  app.change("variant-select","Aspirin");app.input("hypothesis","ASA Notiz");

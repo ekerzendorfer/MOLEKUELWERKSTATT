@@ -119,6 +119,10 @@
     if(first)first.textContent=hasProgress("MW-001")?
       "An MW-001 weiterarbeiten →":"Vergleich MW-001 starten →";
     if(!data)return;
+    var direct=elem("direct-tools");
+    direct.innerHTML=toolData.tools.filter(function(t){return Number.isInteger(t.featuredOrder);}).sort(function(a,b){return a.featuredOrder-b.featuredOrder;}).map(function(t){
+      return '<article class="direct-tool"><small>'+escapeHtml(t.environment)+'</small><h3>'+escapeHtml(t.name)+'</h3><strong>'+escapeHtml(t.role)+'</strong><p>'+escapeHtml(t.description)+'</p><a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(toolUrl(t.id))+'">Werkzeug direkt öffnen ↗</a></article>';
+    }).join("");
     var more=elem("case-choices");
     more.innerHTML=data.learning_paths.filter(function(p){return p.id!=="MW-001";}).map(function(p){
       var description=p.homeDescription||(p.id==="MW-015"?"Vier Moleküle zur Wahl – ein Beispiel genügt.":
@@ -227,6 +231,14 @@
     return '<div class="deep-link-panel"><strong>'+escapeHtml(ext.title)+'</strong><p>'+escapeHtml(ext.description)+'</p>'+
       (allowed.includes(ext.url)?'<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(ext.url)+'">'+escapeHtml(ext.label)+'</a>':'')+'</div>';
   }
+  function scientificExtensionHtml(ext,name){
+    if(!ext||(ext.onlyMolecule&&ext.onlyMolecule!==name))return "";
+    var link=/^https:\/\/colab\.research\.google\.com\/github\/ekerzendorfer\/MOL_LAB\/blob\//.test(ext.url)?ext.url:"";
+    var source=ext.source&&/^https:\/\//.test(ext.source.url)?'<p>Referenz / Weiterführung: <a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(ext.source.url)+'">'+escapeHtml(ext.source.label)+'</a></p>':"";
+    return '<details class="deep-link-panel scientific-extension"><summary><strong>Freiwillige wissenschaftliche Vertiefung · MOL_LAB</strong></summary><h5>'+escapeHtml(ext.title)+'</h5><p>'+escapeHtml(ext.intro)+'</p><ol>'+ext.steps.map(function(s){return '<li>'+escapeHtml(s)+'</li>';}).join("")+'</ol>'+
+      (link?'<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(link)+'">'+escapeHtml(ext.label)+' ↗</a>':'')+source+
+      '<p><b>Modellgrenze:</b> '+escapeHtml(ext.limit)+'</p><p>Notiere eigene Ergebnisse bei „Weitere Beobachtungen“. Die Vertiefung ist freiwillig; Ergebnisse werden nicht automatisch übernommen.</p></details>';
+  }
   function renderStep(){
     var p=currentPath(),n=activeNotes();if(!p)return;
     var step=n.step;
@@ -270,6 +282,7 @@
           escapeHtml((p.optionalDeepUrl&&/^https:\/\//.test(p.optionalDeepUrl))?p.optionalDeepUrl:toolUrl(p.optionalDeepTool))+'">Optional: MOL_LAB in Colab öffnen ↗</a></div>';
       }
       if(p.referencePanel)html+=referencePanelHtml(p.referencePanel);
+      if(p.scientificExtension)html+=scientificExtensionHtml(p.scientificExtension,name);
       html+='<label class="check-row"><input type="checkbox" id="investigated"'+(n.investigated?' checked':'')+
         '>Ich habe die Untersuchung im externen Werkzeug selbst durchgeführt.</label>'+
         '<p class="field-label">'+escapeHtml(p.observationPrompt||"Was hast du beobachtet?")+'</p>';

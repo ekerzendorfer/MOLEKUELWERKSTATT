@@ -3,27 +3,30 @@
   "tools": [
     {
       "id": "MOL_LAB_DIDACTIC",
-      "name": "MOL_LAB DIDACTIC",
+      "name": "MOL_LAB DIDACTIC – Lernlabor",
       "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB_DIDACTIC/blob/main/MOL_LAB_DIDACTIC_v0_4_2.ipynb",
-      "role": "Geführte Vergleiche"
+      "role": "Geführt vergleichen und untersuchen",
+      "description": "Kuratierte Vergleiche, experimentelle Stoffdaten, Isomerie, Dipol-Lernmodus, Glucose und Konformationen. Auch unabhängig von den neun Werkstattwegen nutzbar.",
+      "environment": "Google Colab",
+      "featuredOrder": 2
     },
     {
       "id": "MOLLAB_PRO",
-      "name": "MOLLAB_PRO",
+      "name": "MOLLAB PRO – 2D/3D-Studio",
       "url": "https://ekerzendorfer.github.io/MOLLAB_PRO/",
-      "role": "2D-Sketcher und 3D-Ansichten"
-    },
-    {
-      "id": "MOL_LAB_TASKS",
-      "name": "MOL_LAB TASKS",
-      "url": "https://ekerzendorfer.github.io/MOL_LAB_TASKS/",
-      "role": "Aufgabensammlung und 2D-Editor"
+      "role": "Zeichnen, betrachten und messen",
+      "description": "Interaktiver 2D-Editor, 3D-Modelle, Geometrievergleich, Abstände und Winkel. Ideal für schnelle Strukturvorführungen; keine eigene quantenchemische Optimierung.",
+      "environment": "Browser",
+      "featuredOrder": 1
     },
     {
       "id": "MOL_LAB",
-      "name": "MOL_LAB (Colab)",
-      "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/main/MOL_LAB.ipynb",
-      "role": "RDKit, MMFF, Konformere, xTB"
+      "name": "MOL_LAB – Rechenlabor",
+      "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/v0.2.1-werkstatt-vertiefung/MOL_LAB.ipynb",
+      "role": "Berechnen und wissenschaftlich vertiefen",
+      "description": "RDKit, MMFF/UFF, freie Konformersuche, Abstands-, Winkel- und Torsionsmessung sowie optional GFN2-xTB und Geometrievergleich. Für vertiefende eigene Untersuchungen.",
+      "environment": "Google Colab",
+      "featuredOrder": 3
     }
   ]
 }
