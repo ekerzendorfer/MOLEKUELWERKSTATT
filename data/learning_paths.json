@@ -36,8 +36,7 @@
         }
       ],
       "optionalTools": [
-        "MOLLAB_PRO",
-        "MOL_LAB_TASKS"
+        "MOLLAB_PRO"
       ],
       "intro": "Ethanol und Dimethylether haben beide die Summenformel C₂H₆O. Warum unterscheiden sie sich dennoch?",
       "predictionHint": "Beide Stoffe bestehen aus denselben Atomsorten in derselben Anzahl. Die Verknüpfung ihrer Atome ist aber unterschiedlich.",
@@ -353,7 +352,7 @@
       "defaultSet": "basis",
       "scientificExtension": {
         "title": "Wasser · Modellgeometrie gegen Experiment prüfen",
-        "intro": "Ein zusätzliches Wasser-Beispiel unabhängig vom aktuell ausgewählten Basismolekül. Prüfe, wie gut klassische und semiempirische Methoden eine experimentelle Gasphasen-Geometrie wiedergeben.",
+        "intro": "Prüfe am Wasserbeispiel, wie gut klassische und semiempirische Methoden eine experimentelle Gasphasen-Geometrie wiedergeben.",
         "steps": [
           "Notebook öffnen, Wasser ist voreingestellt. Formularzelle starten, 3D erzeugen und mit MMFF/UFF optimieren. Im Log die verwendete Methode ablesen.",
           "Im Geometrie-Messlabor beide O–H-Abstände (Å) und H–O–H (°) messen und notieren.",
@@ -366,7 +365,9 @@
         "source": {
           "label": "NIST CCCBDB · H₂O, Hoy/Bunker 1979",
           "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185"
-        }
+        },
+        "onlyMolecule": "Wasser",
+        "otherMoleculeHint": "Freiwillige wissenschaftliche Vertiefung: Wähle Wasser, um seine berechnete Geometrie mit experimentellen Referenzwerten zu vergleichen."
       }
     },
     {

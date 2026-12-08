@@ -129,3 +129,5 @@ Autorenfreigabe erteilt, alle neun Lernwege veröffentlicht. DIDACTIC V0.9.1 (96
 ## V0.5.1 – Einzelwerkzeuge und freiwillige Rechenvertiefungen (Prüffassung)
 
 Drei direkte Werkzeugkarten oberhalb der weiteren Forschungswege. Neun Kernwege unverändert; freiwillige einklappbare Vertiefungen in Schritt 2 bei MW-009, MW-015 und MW-027 (nur Ibuprofen). MW-024 unverändert. Ergebnisse in der bestehenden Zusatznotiz, keine Pflichtaufgabe. Testlinks laden die MOL_LAB-Prüffassung; vor Freigabe auf main umstellen. MOL_LAB_TASKS bleibt als eigenständiges Archiv bestehen, kein direkter Zugang in der Werkstatt.
+
+Die Wasser-Vertiefung ist bewusst nur bei Wasser aktiv (andere MW-015-Varianten zeigen einen kurzen Hinweis), damit die Messnotizen nicht einem anderen Molekül zugeordnet werden. Der historische TASKS-Quellverweis bleibt erhalten, die optionale Werkzeugzuordnung wurde entfernt.

@@ -232,7 +232,9 @@
       (allowed.includes(ext.url)?'<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(ext.url)+'">'+escapeHtml(ext.label)+'</a>':'')+'</div>';
   }
   function scientificExtensionHtml(ext,name){
-    if(!ext||(ext.onlyMolecule&&ext.onlyMolecule!==name))return "";
+    if(!ext)return "";
+    if(ext.onlyMolecule&&ext.onlyMolecule!==name)return ext.otherMoleculeHint?
+      '<p class="example-input">'+escapeHtml(ext.otherMoleculeHint)+'</p>':"";
     var link=/^https:\/\/colab\.research\.google\.com\/github\/ekerzendorfer\/MOL_LAB\/blob\//.test(ext.url)?ext.url:"";
     var source=ext.source&&/^https:\/\//.test(ext.source.url)?'<p>Referenz / Weiterführung: <a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(ext.source.url)+'">'+escapeHtml(ext.source.label)+'</a></p>':"";
     return '<details class="deep-link-panel scientific-extension"><summary><strong>Freiwillige wissenschaftliche Vertiefung · MOL_LAB</strong></summary><h5>'+escapeHtml(ext.title)+'</h5><p>'+escapeHtml(ext.intro)+'</p><ol>'+ext.steps.map(function(s){return '<li>'+escapeHtml(s)+'</li>';}).join("")+'</ol>'+
@@ -388,16 +390,16 @@
     var smiles=state.freeSmiles.trim(),selected=data&&data.free_examples[state.selectedExample];
     var name=selected&&selected.smiles===smiles?selected.name:"Eigenes Molekül";
     if(!smiles){
-      link.href=toolUrl("MOLLAB_PRO");link.textContent="MOLLAB_PRO ohne Molekül öffnen ↗";
+      link.href=toolUrl("MOLLAB_PRO");link.textContent="MOLLAB PRO ohne Molekül öffnen ↗";
       info.textContent="Ohne ausgewählte Struktur wird der 2D-Sketcher leer geöffnet.";return;
     }
     try{
       link.href=molLink(smiles,name,"frei");
-      link.textContent=name+" in MOLLAB_PRO öffnen ↗";
+      link.textContent=name+" in MOLLAB PRO öffnen ↗";
       info.textContent="Die 2D-Struktur wird übernommen. Die 3D-Erzeugung startest du dort selbst.";
     }catch(error){
       link.href=toolUrl("MOLLAB_PRO");
-      link.textContent="MOLLAB_PRO ohne Übergabe öffnen ↗";
+      link.textContent="MOLLAB PRO ohne Übergabe öffnen ↗";
       info.textContent="Übergabe nicht möglich: "+error.message;
     }
   }

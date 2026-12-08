@@ -185,6 +185,8 @@ async function test(){
  app.input("hypothesis","CO2: Dipole kompensieren sich");
  app.click("next-step");
  assert(app.dom["step-body"].innerHTML.includes("Beispiel:</strong> Kohlenstoffdioxid"));
+ assert(app.dom["step-body"].innerHTML.includes("Wähle Wasser"));
+ assert(!app.dom["step-body"].innerHTML.includes("MOL_LAB_MW015.ipynb"));
  assert(app.dom["step-body"].innerHTML.includes("Molekül analysieren"));
  app.change("variant-select","Wasser");
  assert.equal(app.dom["step-fraction"].textContent,"Schritt 1 von 4",
