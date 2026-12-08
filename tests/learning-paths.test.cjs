@@ -164,6 +164,7 @@ async function test(){
  app.click("reveal-answer");
  assert(app.dom["step-body"].innerHTML.includes("Aldehyde können unter geeigneten Bedingungen"));
  app.click("next-step");
+ app.input("conclusion","Konstitution beeinflusst Reaktivität.");
  assert(app.dom["report-preview"].textContent.includes("Propanal positiv"));
  assert(app.dom["report-preview"].textContent.includes("Alte Freitextnotiz"));
  assert.equal(app.current().cases["MW-009"].hypothesis,"Aldehyd statt Keton");
