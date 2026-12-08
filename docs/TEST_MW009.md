@@ -11,3 +11,15 @@ Entwicklungsbranch mw009-carbonyl-vergleich. DIDACTIC V0.9 unverändert auf main
 - [ ] Protokoll und Reload enthalten alle Eingaben; MW-015/MW-024 unverändert.
 
 Stoffdaten aus DIDACTIC V0.9 (Propanal: NIST Chemistry WebBook, PubChem CID 527, EPA AEGL; Aceton: kuratierte Unterrichtsdaten). Fehling-Reaktion als qualitative etablierte Reaktionschemie, kein realer Versuch durchgeführt. Bei einem freiwilligen Realversuch sind Gefährdungsbeurteilung und Aufsicht erforderlich.
+
+## Praktische Abnahme – 08.12.2026
+
+- [x] Leitfrage und Vermutungsphase verständlich.
+- [x] Beide Moleküle in MOLLAB PRO untersuchbar.
+- [x] DIDACTIC-Paarvergleich funktioniert.
+- [x] Drei Beobachtungsaufgaben sinnvoll und lösbar.
+- [x] Experimenteller Bezug zur Fehling-Probe verständlich.
+- [x] Erklärung erst nach eigener Deutung freigeschaltet.
+- [x] Protokoll enthält sämtliche Beobachtungen und Eingaben.
+
+7/7 bestanden. Abgenommener Programmcommit: `692b8025e3ad1bf74921a4d98ca847dd95abfbe3`. [Automatisierte Regression](https://github.com/ekerzendorfer/MOLEKUELWERKSTATT/actions/runs/48014571452) erfolgreich. main bleibt bis zur ausdrücklichen Veröffentlichung unverändert.
