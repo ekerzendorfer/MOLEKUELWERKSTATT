@@ -119,47 +119,48 @@
     {
       "id": "MW-009",
       "template": "A",
-      "title": "Propanal und Aceton: Gleiche Formel – Aldehyd oder Keton?",
+      "title": "Propanal und Aceton: Gleiche Summenformel – gleiche Eigenschaften?",
       "topic": "Isomerie / funktionelle Gruppen",
       "level": "Basis · SEK2",
       "question": "Warum unterscheiden sich Propanal und Aceton trotz gleicher Summenformel C₃H₆O?",
-      "intro": "Beide Moleküle besitzen eine Carbonylgruppe. Entscheidend ist, an welche Atome das Carbonyl-C gebunden ist.",
+      "intro": "Vergleiche zwei Moleküle mit der Summenformel C₃H₆O. Untersuche, wie die Verknüpfung der Atome Stoffeigenschaften und Reaktionsverhalten beeinflusst.",
       "molecules": [
         {
           "name": "Propanal",
           "smiles": "CCC=O",
-          "formula": "C₃H₆O",
-          "kind": "Aldehyd"
+          "formula": "C₃H₆O"
         },
         {
           "name": "Aceton",
           "smiles": "CC(=O)C",
-          "formula": "C₃H₆O",
-          "kind": "Keton"
+          "formula": "C₃H₆O"
         }
       ],
-      "predictionHint": "Vergleiche die Position der C=O-Gruppe. Könnte die unterschiedliche Umgebung des Carbonyl-C die Reaktivität beeinflussen?",
+      "predictionHint": "Skizziere beide Strukturformeln. Suche die C=O-Gruppe und überlege, an welche Atome ihr Kohlenstoffatom gebunden ist. Erwartest du gleiche Eigenschaften und gleiches Verhalten gegenüber Oxidationsmitteln? Begründe deine Vermutung. Optional: Baue beide Moleküle mit einem Molekülbaukasten oder öffne sie in MOLLAB PRO.",
       "primaryTool": "MOL_LAB_DIDACTIC",
       "targetModule": "Isomerie",
       "targetExample": "Propanal",
       "targetAction": "Isomerenpaar auswählen",
-      "investigationIntro": "In DIDACTIC V0.5 ist Propanal/Aceton als Isomerenpaar hinterlegt. Wähle es im Dropdown; der Vergleich startet sofort.",
+      "investigationIntro": "Vergleiche beide Moleküle in DIDACTIC V0.9. Untersuche zuerst ihre Struktur, dann die Stoffdaten und zuletzt die Hinweise zur Reaktivität. Trenne berechnete Modellwerte von experimentellen Stoffdaten und qualitativen Reaktivitätshinweisen.",
       "notebookSteps": [
         "Colab: Laufzeit → Alle ausführen.",
         "Modul: Isomerie.",
-        "Isomerenpaar: Propanal ↔ Aceton auswählen.",
-        "Der Vergleich startet unmittelbar; die Anzeige lässt sich zwischen 2D, 3D und Elementoberfläche umschalten."
+        "Isomerenpaar: Propanal ↔ Aceton auswählen (startet sofort).",
+        "Strukturkarten: 2D und 3D vergleichen; die Elementoberfläche ist optional.",
+        "Vergleichstabelle: Summenformel, Molmasse, funktionelle Gruppen, H-Brücken-Donoren und -Akzeptoren, experimentelle Stoffdaten lesen.",
+        "Reaktivitäts-Hinweise vergleichen: aufklappen und die qualitative Oxidierbarkeit unter geeigneten Bedingungen beurteilen."
       ],
-      "observationPrompt": "Wo liegt die Carbonylgruppe? Vergleiche die Umgebung des Carbonyl-C, die 3D-Modelle sowie die Siedetemperaturen aus der Tabelle.",
-      "observationPlaceholder": "Bei Propanal liegt die C=O-Gruppe …; bei Aceton …",
-      "interpretationQuestion": "Warum lassen sich Aldehyde wie Propanal in der Regel leichter zu Carbonsäuren oxidieren als Ketone wie Aceton?",
-      "interpretationPlaceholder": "Bei Propanal ist das Carbonyl-C …; bei Aceton …",
+      "observationPrompt": "Drei kurze Beobachtungen – ein bis zwei Sätze je Frage genügen.",
+      "observationPlaceholder": "Weitere Beobachtungen oder bisherige Notiz …",
+      "interpretationQuestion": "Wie erklärt die unterschiedliche Bindungsumgebung des Carbonyl-C das unterschiedliche Verhalten bei milder Oxidation? Warum reichen gleiche Summenformeln nicht zur Vorhersage von Stoffeigenschaften?",
+      "interpretationPlaceholder": "Die Carbonylgruppen unterscheiden sich …",
       "explanation": [
-        "Propanal (CH₃–CH₂–CHO) ist ein Aldehyd: Das Carbonyl-C trägt ein Wasserstoffatom und ist an einen Kohlenstoffrest gebunden. Aceton (CH₃–CO–CH₃) ist ein Keton: Hier ist das Carbonyl-C an zwei Kohlenstoffreste gebunden.",
-        "Die unterschiedliche Bindungsumgebung erklärt Unterschiede im Reaktionsverhalten. Aldehyde können unter geeigneten Bedingungen vergleichsweise leicht zu Carbonsäuren oxidiert werden; Ketone sind gegen viele milde Oxidationsmittel beständiger. Aus der Molekülform allein lässt sich aber keine vollständige Reaktionsvorhersage ableiten.",
-        "Die experimentellen Siedepunkte liegen bei etwa 49 °C (Propanal) und 56 °C (Aceton). Sie sollten aus den kuratierten Stoffdaten gelesen, nicht allein aus der 3D-Ansicht erraten werden."
+        "Propanal (CH₃–CH₂–CHO) ist ein Aldehyd: Das Carbonyl-C trägt ein H-Atom und einen Kohlenstoffrest. Aceton (CH₃–CO–CH₃) ist ein Keton: Das Carbonyl-C trägt zwei Kohlenstoffreste. Beide sind Konstitutionsisomere (funktionelle Isomere) mit gleicher Summenformel und Molmasse.",
+        "Beide besitzen einen Carbonyl-O als H-Brücken-Akzeptor und keinen H-Brücken-Donor. Die experimentellen Siedetemperaturen liegen bei Normaldruck bei etwa 48–49 °C (Propanal) und 56 °C (Aceton); Aceton ist vollständig mit Wasser mischbar, Propanal gut, aber nicht vollständig. Die Unterschiede lassen sich nicht quantitativ aus einer einzelnen 3D-Struktur oder der H-Brücken-Anzahl vorhersagen.",
+        "Aldehyde können unter geeigneten Bedingungen vergleichsweise leicht zu Carbonsäuren oxidiert werden. Propanal ergibt Propansäure bzw. im alkalischen Medium Propanoat. Aceton reagiert unter den üblichen milden Bedingungen der Fehling-Probe nicht entsprechend. Eine Oxidation von Ketonen ist unter stärkeren Bedingungen möglich, oft mit C–C-Spaltung.",
+        "Experimenteller Bezug: Bei der Fehling-Probe kann Propanal die blauen Cu(II)-Spezies zu ziegelrotem Kupfer(I)-oxid reduzieren; bei Aceton bleibt die typische positive Reaktion unter den üblichen Testbedingungen aus. Das ist eine qualitative Erwartung aus etablierter Reaktionschemie, keine RDKit-Vorhersage und kein in dieser App durchgeführter Versuch. Einige andere Stoffklassen (z. B. α-Hydroxyketone) können ebenfalls positiv reagieren."
       ],
-      "conclusionPrompt": "Fasse in zwei bis drei Sätzen zusammen, wie eine andere Verknüpfung der Atome trotz identischer Summenformel andere Eigenschaften und Reaktionen ermöglicht.",
+      "conclusionPrompt": "Formuliere eine Regel zum Zusammenhang von Konstitution, Stoffklasse und Reaktivität. Unterscheide dabei Modellwerte, experimentelle Stoffdaten und qualitative Reaktionsaussagen.",
       "conclusionPlaceholder": "Beide Stoffe sind C₃H₆O, aber …",
       "sourceReferences": [
         {
@@ -170,7 +171,30 @@
       ],
       "optionalTools": [
         "MOLLAB_PRO"
-      ]
+      ],
+      "hideMoleculeKinds": true,
+      "requireOwnInterpretation": true,
+      "observationTasks": [
+        {
+          "title": "1 · Struktur untersuchen",
+          "question": "An welche Atome bzw. Gruppen ist das Carbonyl-C in jedem Molekül gebunden? Welches Molekül gehört zu welcher Stoffklasse?",
+          "hint": "Vergleiche die 2D-Strukturen; drehe die 3D-Modelle bei Bedarf.",
+          "placeholder": "Propanal: …; Aceton: …"
+        },
+        {
+          "title": "2 · Stoffeigenschaften vergleichen",
+          "question": "Welche Gemeinsamkeiten zeigen Summenformel, Molmasse und H-Brücken-Donor-/Akzeptorzahl? Wie unterscheiden sich Siedetemperatur und Wasserlöslichkeit?",
+          "hint": "Lies die Werte in der Vergleichstabelle ab. Unterscheide RDKit-Modellwerte und Stoffdaten.",
+          "placeholder": "Gemeinsamkeiten: …; Unterschiede: …"
+        },
+        {
+          "title": "3 · Reaktivität untersuchen",
+          "question": "Welches Molekül lässt sich mit einem geeigneten milden Oxidationsmittel leichter zur entsprechenden Carbonsäure oxidieren? Welche Beobachtung erwartest du bei einer Fehling-Probe?",
+          "hint": "Nutze die Reaktivitätshinweise und deine Kenntnisse zur Aldehyd- und Ketongruppe. Der Versuch wird nicht simuliert.",
+          "placeholder": "Ich erwarte …; weil …"
+        }
+      ],
+      "caution": "Die digitalen Strukturmodelle simulieren keine chemische Reaktion. Propanal und Aceton sind leicht entzündlich; ein eventueller Realversuch gehört ausschließlich in einen entsprechend ausgestatteten, beaufsichtigten Chemieunterricht nach Gefährdungsbeurteilung. Die digitale Aufgabe benötigt keinen Realversuch."
     },
     {
       "id": "MW-015",

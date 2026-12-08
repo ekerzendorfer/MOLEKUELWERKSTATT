@@ -138,14 +138,34 @@ async function test(){
  assert(app.dom["case-molecules"].innerHTML.includes("Aceton"));
  assert(app.dom["case-handoff-0"].href.includes("context=MW-009"),"MOLLAB return context lost");
  app.input("hypothesis","Aldehyd statt Keton");
+ assert(!app.dom["case-molecules"].innerHTML.includes("Aldehyd ·"));
+ assert(!app.dom["case-molecules"].innerHTML.includes("Keton ·"));
  app.click("next-step");
  assert(app.dom["step-body"].innerHTML.includes("Propanal ↔ Aceton"));
  assert(app.dom["step-body"].innerHTML.includes("Propanal"));
+ assert(lessons[2].observationTasks.length===3);
+ app.input("observation","Alte Freitextnotiz");
+ app.miniObservation(0,"Carbonyl-C mit H bzw. zwei C-Resten");
+ app.miniObservation(1,"49 und 56 Grad");
+ app.miniObservation(2,"Propanal positiv");
+ const p9=simulate(app.current(),"https://ekerzendorfer.github.io/MOLEKUELWERKSTATT/?case=MW-009#aufgabe");
+ await new Promise(resolve=>setImmediate(resolve));
+ assert(p9.dom["step-body"].innerHTML.includes("Alte Freitextnotiz"));
+ assert(p9.dom["step-body"].innerHTML.includes("49 und 56 Grad"));
  app.click("next-step");
- assert(!app.dom["step-body"].innerHTML.includes("Aldehyde können unter geeigneten Bedingungen"),
-   "MC/solution should not reveal answer prematurely");
+ assert(!app.dom["step-body"].innerHTML.includes("Aldehyde können unter geeigneten Bedingungen"));
+ assert(app.dom["step-body"].innerHTML.includes('data-action="reveal-answer" disabled'));
+ app.click("reveal-answer");
+ assert.equal(app.current().cases["MW-009"].explanation,false);
+ app.input("interpretation","   ");app.click("reveal-answer");
+ assert.equal(app.current().cases["MW-009"].explanation,false);
+ app.input("interpretation","Andere Bindungsumgebung");
+ assert.equal(app.dom["reveal-answer-btn"].disabled,false);
  app.click("reveal-answer");
  assert(app.dom["step-body"].innerHTML.includes("Aldehyde können unter geeigneten Bedingungen"));
+ app.click("next-step");
+ assert(app.dom["report-preview"].textContent.includes("Propanal positiv"));
+ assert(app.dom["report-preview"].textContent.includes("Alte Freitextnotiz"));
  assert.equal(app.current().cases["MW-009"].hypothesis,"Aldehyd statt Keton");
 
  // B-template: one optional molecule at a time, each with independent notes.
