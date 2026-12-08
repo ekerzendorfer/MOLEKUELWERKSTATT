@@ -62,3 +62,7 @@ Vor Veröffentlichung nochmals geprüft: alle drei Entwicklungsbranches unverän
 - MOLLAB PRO: https://github.com/ekerzendorfer/MOLLAB_PRO/actions/runs/48017839482
 
 MOLLAB-PRO-Rücklinks für die vier neuen IDs sind automatisiert geprüft; ihre öffentliche Ende-zu-Ende-Prüfung bleibt bis zur gemeinsamen Veröffentlichung offen und war nicht Teil der zehn bestätigten Punkte. Freigabereihenfolge: DIDACTIC V0.9.1 und MOLLAB PRO, dann stabilen Notebook-Link in MW-027 setzen und Werkstatt V0.5 veröffentlichen. APP-HUB-Aufnahme erst nach ausdrücklicher Freigabe. Zusätzliche Lernwege und Funktionen bleiben zurückgestellt.
+
+## Veröffentlichung 08.12.2026
+
+Autor hat die Veröffentlichung ausdrücklich freigegeben. Nur Freigabebezeichnung und stabiler DIDACTIC-Link geändert; keine neue didaktische Funktion. Die öffentliche Pages-Quellkonfiguration ist separat zu prüfen.

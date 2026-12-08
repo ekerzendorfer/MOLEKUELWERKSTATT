@@ -301,7 +301,7 @@ async function test(){
  assert(app.dom["case-title"].textContent.includes("Ibuprofen"));
  assert(app.dom["case-handoff-0"].href.includes("context=MW-027"));
  app.input("hypothesis","Ibuprofen-Hypothese");app.click("next-step");
- assert(app.dom["step-body"].innerHTML.includes("v0.9.1-wirkstoffbruecke"));
+ assert(app.dom["step-body"].innerHTML.includes("MOL_LAB_DIDACTIC/blob/main/MOL_LAB_DIDACTIC_v0_4_2.ipynb"));
  app.miniObservation(0,"Carboxylgruppe");app.miniObservation(1,"polare Bereiche");app.miniObservation(2,"S");
  app.click("next-step");app.click("reveal-answer");
  assert.equal(app.current().cases["MW-027"].variants.Ibuprofen.explanation,false);

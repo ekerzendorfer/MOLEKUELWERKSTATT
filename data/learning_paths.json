@@ -1,6 +1,6 @@
 {
   "schema_version": "0.5.0",
-  "release": "Neun Forschungswege – Entwicklungsfassung Teil 3",
+  "release": "V0.5 – neun Forschungswege",
   "learning_paths": [
     {
       "id": "MW-001",
@@ -786,7 +786,6 @@
         }
       ],
       "defaultMolecule": "Ibuprofen",
-      "notebookUrl": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB_DIDACTIC/blob/v0.9.1-wirkstoffbruecke/MOL_LAB_DIDACTIC_v0_4_2.ipynb",
       "variantTitlePrefix": "Wirkstoffstrukturen: ",
       "variantTitles": {
         "Ibuprofen": "Welche Gruppen prägen Ibuprofen?",
@@ -801,7 +800,7 @@
         "Atorvastatin": "Wie beeinflussen funktionelle Gruppen, starre und flexible Bereiche sowie Stereozentren die Vielfalt möglicher Strukturen?"
       },
       "predictionHint": "Betrachte die Strukturformel in MOLLAB PRO oder skizziere sie. Markiere gedanklich mögliche polare und unpolare Bereiche. Vermute, welche Gruppen mit Wasser oder Proteinen wechselwirken könnten. Formuliere eine Hypothese, keine medizinische Wirkungsprognose.",
-      "investigationIntro": "Verwende DIDACTIC V0.9.1 (Entwicklungsfassung mit geprüftem S-Ibuprofen). Markiere nacheinander die funktionellen Gruppen in der 2D-Struktur, drehe das 3D-Modell und lies die Modellwerte. Ein Beispiel genügt.",
+      "investigationIntro": "Verwende DIDACTIC V0.9.1 (mit geprüftem S-Ibuprofen). Markiere nacheinander die funktionellen Gruppen in der 2D-Struktur, drehe das 3D-Modell und lies die Modellwerte. Ein Beispiel genügt.",
       "notebookSteps": [
         "Colab: Laufzeit → Alle ausführen.",
         "Modul: Wirkstoffe und Biomoleküle.",

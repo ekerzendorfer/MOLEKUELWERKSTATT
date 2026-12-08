@@ -121,3 +121,7 @@ MW-009 praktisch 7/7 abgenommen. Vier neue aktive Entwürfe auf `v0.5-artikel-le
 ### V0.5 – praktische Abnahme (08.12.2026)
 
 Alle zehn Prüfpunkte der Autorenabnahme für MW-012, MW-014, MW-013 und MW-027 bestanden; MW-009 zuvor separat 7/7. Alle drei Repository-Regressionen erfolgreich. Die [Abnahmedokumentation](docs/TEST_V0.5_ARTIKEL.md) enthält den geprüften Programmcommit und die Testlinks. Die drei main-Branches sind noch unverändert; die öffentliche Rückverknüpfung für die vier neuen IDs wird nach der gemeinsamen Veröffentlichung überprüft. Keine zusätzlichen Funktionen vor Teil 3.
+
+## V0.5 – Veröffentlichung auf main (08.12.2026)
+
+Autorenfreigabe erteilt, alle neun Lernwege veröffentlicht. DIDACTIC V0.9.1 (967d5f573eb4653fab113bd5fac2573537fe7fb2) und MOLLAB PRO Handoff (c8d09a3ed95e531cb2ad2d4ed042eb9ae2add0ef) zuerst auf main übernommen. MW-027 nutzt wieder den stabilen DIDACTIC-Link. Öffentliche Pages-Quelle und Ende-zu-Ende-Rücklinks noch separat prüfen. APP-HUB bleibt bis zur Konzeptentscheidung unverändert.
